@@ -370,15 +370,11 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function() {
-  /* =========================================================
-     1. STREAMLIT / CLOUD TABLE CONFIG (EDIT ONCE IN CODE)
-     Put your Streamlit / database table endpoint & key here so
-     every player saves automatically without manual setup.
-     ========================================================= */
-  const STREAMLIT_TABLE_CONFIG = {
+  /* Backend persistence endpoint configuration */
+  const BACKEND_CONFIG = {
     tableName: 'karateusers',
-    endpointUrl: '',   // Paste your table REST endpoint URL here
-    apiKey: ''         // Paste your public API key here (if required)
+    endpointUrl: '',
+    apiKey: ''
   };
 
   const memStore = {};
@@ -425,25 +421,21 @@
     { id: 'au_void', cat: 'aura', name: 'Void Dragon Ki', price: 1600, stat: 'Abyssal Burst', color: 0xa855f7 }
   ];
 
-  const ALL_ITEM_IDS = SHOP_ITEMS.map(i => i.id);
-
   function createDefaultProfile(username) {
-    const isAdmin = username && username.toLowerCase() === 'youbenooby';
     return {
       username: username || 'DojoGuest_' + Math.floor(1000 + Math.random() * 9000),
-      isAdmin: !!isAdmin,
-      yen: isAdmin ? 999999 : 150,
-      xp: isAdmin ? 5000 : 0,
-      beltIdx: isAdmin ? 6 : 0,
+      yen: 150,
+      xp: 0,
+      beltIdx: 0,
       tutorialDone: false,
       friendCode: 'DOJO-' + Math.floor(1000 + Math.random() * 9000),
       friends: [],
-      unlockedItems: isAdmin ? [...ALL_ITEM_IDS] : ['wp_none', 'gi_white', 'hd_none', 'au_none'],
+      unlockedItems: ['wp_none', 'gi_white', 'hd_none', 'au_none'],
       equipped: {
-        weapons: isAdmin ? 'wp_shinai' : 'wp_none',
-        gi: isAdmin ? 'gi_cyber' : 'gi_white',
-        head: isAdmin ? 'hd_oni' : 'hd_none',
-        aura: isAdmin ? 'au_void' : 'au_none'
+        weapons: 'wp_none',
+        gi: 'gi_white',
+        head: 'hd_none',
+        aura: 'au_none'
       }
     };
   }
@@ -462,32 +454,21 @@
     safeStorage.set('kd_accounts', JSON.stringify(localAccounts));
   }
 
-  function applyAccountPerks() {
-    if (userProfile.username.toLowerCase() === 'youbenooby') {
-      userProfile.isAdmin = true;
-      userProfile.yen = Math.max(userProfile.yen, 999999);
-      userProfile.beltIdx = 6;
-      userProfile.xp = Math.max(userProfile.xp, 5000);
-      userProfile.unlockedItems = [...ALL_ITEM_IDS];
-    }
-  }
-  applyAccountPerks();
-
   let syncTimer = null;
-  async function syncProfileToTable(username, password, profileObj) {
+  async function syncProfileToBackend(username, password, profileObj) {
     localAccounts[username] = { password: password || (localAccounts[username]?.password || 'dojo123'), profile: profileObj };
     safeStorage.set('kd_accounts', JSON.stringify(localAccounts));
     safeStorage.set('kd_active_user', username);
 
-    if (!STREAMLIT_TABLE_CONFIG.endpointUrl) return;
+    if (!BACKEND_CONFIG.endpointUrl) return;
     try {
       const headers = { 'Content-Type': 'application/json' };
-      if (STREAMLIT_TABLE_CONFIG.apiKey) {
-        headers['apikey'] = STREAMLIT_TABLE_CONFIG.apiKey;
-        headers['Authorization'] = 'Bearer ' + STREAMLIT_TABLE_CONFIG.apiKey;
+      if (BACKEND_CONFIG.apiKey) {
+        headers['apikey'] = BACKEND_CONFIG.apiKey;
+        headers['Authorization'] = 'Bearer ' + BACKEND_CONFIG.apiKey;
         headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
       }
-      await fetch(STREAMLIT_TABLE_CONFIG.endpointUrl, {
+      await fetch(BACKEND_CONFIG.endpointUrl, {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -500,15 +481,15 @@
     } catch (e) {}
   }
 
-  async function fetchProfileFromTable(username) {
-    if (!STREAMLIT_TABLE_CONFIG.endpointUrl) return null;
+  async function fetchProfileFromBackend(username) {
+    if (!BACKEND_CONFIG.endpointUrl) return null;
     try {
-      const sep = STREAMLIT_TABLE_CONFIG.endpointUrl.includes('?') ? '&' : '?';
-      const url = `${STREAMLIT_TABLE_CONFIG.endpointUrl}${sep}username=eq.${encodeURIComponent(username)}&select=*`;
+      const sep = BACKEND_CONFIG.endpointUrl.includes('?') ? '&' : '?';
+      const url = `${BACKEND_CONFIG.endpointUrl}${sep}username=eq.${encodeURIComponent(username)}&select=*`;
       const headers = {};
-      if (STREAMLIT_TABLE_CONFIG.apiKey) {
-        headers['apikey'] = STREAMLIT_TABLE_CONFIG.apiKey;
-        headers['Authorization'] = 'Bearer ' + STREAMLIT_TABLE_CONFIG.apiKey;
+      if (BACKEND_CONFIG.apiKey) {
+        headers['apikey'] = BACKEND_CONFIG.apiKey;
+        headers['Authorization'] = 'Bearer ' + BACKEND_CONFIG.apiKey;
       }
       const res = await fetch(url, { headers });
       if (!res.ok) return null;
@@ -520,7 +501,6 @@
   }
 
   function queueSave() {
-    applyAccountPerks();
     localAccounts[userProfile.username] = {
       password: localAccounts[userProfile.username]?.password || 'dojo123',
       profile: userProfile
@@ -528,13 +508,13 @@
     safeStorage.set('kd_accounts', JSON.stringify(localAccounts));
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
-      syncProfileToTable(userProfile.username, localAccounts[userProfile.username].password, userProfile);
+      syncProfileToBackend(userProfile.username, localAccounts[userProfile.username].password, userProfile);
     }, 600);
   }
   queueSave();
 
   /* =========================================================
-     2. WEB AUDIO SYNTHESIS
+     WEB AUDIO SYNTHESIS
      ========================================================= */
   let audioCtx = null;
   function unlockAudio() {
@@ -563,7 +543,7 @@
   }
 
   /* =========================================================
-     3. THREE.JS SCENE & POXEL-STYLE VOXEL DOJO MAPS
+     THREE.JS SCENE & POXEL-STYLE VOXEL DOJO MAPS
      ========================================================= */
   const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || ('ontouchstart' in window && window.innerWidth < 1024);
   const canvas = document.getElementById('game-canvas');
@@ -845,7 +825,7 @@
   }
 
   /* =========================================================
-     4. INTERACTIVE STEP-BY-STEP DOJO TUTORIAL
+     INTERACTIVE STEP-BY-STEP DOJO TUTORIAL
      ========================================================= */
   const TUTORIAL_STEPS = [
     { id: 'move', title: 'Step 1: Move Around the Dojo', desc: 'Use <strong>W A S D</strong> / <strong>Arrow Keys</strong> (or the joystick) to walk around the Poxel Dojo.' },
@@ -905,7 +885,7 @@
   });
 
   /* =========================================================
-     5. PLAYER STATE, PARTY SQUAD & CONTROLS
+     PLAYER STATE, PARTY SQUAD & CONTROLS
      ========================================================= */
   const playerMesh = createFighterMesh();
   scene.add(playerMesh);
@@ -1066,7 +1046,7 @@
   bindTouchAction('btn-guard', () => { player.guarding = true; advanceTutorial('guard'); }, () => { player.guarding = false; });
 
   /* =========================================================
-     6. COMBAT, TRAINING & REWARDS
+     COMBAT, TRAINING & REWARDS
      ========================================================= */
   function spawnHitBurst(x, y, z, colorHex) {
     for (let i = 0; i < 8; i++) {
@@ -1186,7 +1166,7 @@
   }
 
   /* =========================================================
-     7. MODALS: SHOP, POXEL MAPS, ACCOUNT & PARTY
+     MODALS: SHOP, POXEL MAPS, ACCOUNT & PARTY
      ========================================================= */
   let currentShopCat = 'weapons';
 
@@ -1196,7 +1176,7 @@
     grid.innerHTML = '';
 
     SHOP_ITEMS.filter(i => i.cat === currentShopCat).forEach(item => {
-      const isUnlocked = userProfile.isAdmin || userProfile.unlockedItems.includes(item.id);
+      const isUnlocked = userProfile.unlockedItems.includes(item.id);
       const isEquipped = userProfile.equipped[item.cat] === item.id;
       const canAfford = userProfile.yen >= item.price;
       const isLocked = !isUnlocked && !canAfford;
@@ -1234,7 +1214,7 @@
       userProfile.equipped[item.cat] = item.id;
       playTone(620, 'triangle', 0.2, 0.16, 180);
     } else if (btn.dataset.action === 'equip') {
-      if (userProfile.isAdmin || userProfile.unlockedItems.includes(item.id)) {
+      if (userProfile.unlockedItems.includes(item.id)) {
         userProfile.equipped[item.cat] = item.id;
         playTone(440, 'sine', 0.12, 0.12);
       }
@@ -1293,7 +1273,7 @@
     if (!uname) return;
     const pass = (rawPass || 'dojo123').trim();
 
-    const cloudRow = await fetchProfileFromTable(uname);
+    const cloudRow = await fetchProfileFromBackend(uname);
     if (cloudRow && cloudRow.profile) {
       userProfile = Object.assign(createDefaultProfile(uname), cloudRow.profile);
     } else if (localAccounts[uname]) {
@@ -1301,8 +1281,7 @@
     } else {
       userProfile = createDefaultProfile(uname);
     }
-    applyAccountPerks();
-    await syncProfileToTable(userProfile.username, pass, userProfile);
+    await syncProfileToBackend(userProfile.username, pass, userProfile);
     recalcPlayerStats();
     updateHUD();
     refreshAccountModal();
@@ -1372,7 +1351,7 @@
   }
 
   /* =========================================================
-     8. MAIN SIMULATION & RENDER LOOP
+     MAIN SIMULATION & RENDER LOOP
      ========================================================= */
   buildPoxelDojoWorld();
   updateHUD();
