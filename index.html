@@ -41,7 +41,7 @@
         <div><div class="flex justify-between text-emerald-300 mb-0.5"><span>HP</span><span id="hp-text">100/100</span></div><div class="h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="hp-bar" class="h-full bg-emerald-400 transition-all" style="width:100%"></div></div></div>
         <div><div class="flex justify-between text-sky-300 mb-0.5"><span>CHI</span><span id="chi-text">100%</span></div><div class="h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="chi-bar" class="h-full bg-sky-400 transition-all" style="width:100%"></div></div></div>
       </div>
-      <div class="flex items-center gap-2 text-[10px] font-extrabold">
+      <div class="flex items-center gap-2 text-[10px] font-extrabold" id="belt-hud-row" title="Kyū-Dan Belt System (introduced by Jigorō Kanō in 1883)">
         <span id="belt-swatch" class="w-3 h-3 rounded-sm border border-white/40 shrink-0" style="background:#f8fafc"></span><span id="belt-name" class="text-stone-200 shrink-0">White Belt</span>
         <div class="flex-1 h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="xp-bar" class="h-full bg-amber-400" style="width:0%"></div></div><span id="xp-text" class="text-stone-400 font-mono">0/100</span>
       </div>
@@ -62,13 +62,14 @@
 
   <aside id="left-sidebar" class="fixed left-2.5 top-40 sm:top-36 z-20 w-36 glass-panel rounded-2xl p-2 flex flex-col gap-1.5 transition-all shadow-xl">
     <button type="button" id="btn-toggle-sidebar" class="touch-btn w-full px-2 py-1 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] font-black text-stone-200 flex items-center justify-between cursor-pointer"><span>☰</span><span class="sb-txt">Menu</span></button>
+    <button type="button" id="btn-admin-panel" class="hidden touch-btn w-full px-2 py-1.5 rounded-xl bg-rose-500/30 hover:bg-rose-500/45 border border-rose-400/60 text-rose-100 text-xs font-black flex items-center gap-2 cursor-pointer shadow-md"><span>🛡️</span><span class="sb-txt">Admin</span></button>
     <button type="button" id="btn-shop" class="touch-btn w-full px-2 py-1.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-200 text-xs font-black flex items-center gap-2 cursor-pointer"><span>🥋</span><span class="sb-txt">Armory</span></button>
     <button type="button" id="btn-season-pass" class="touch-btn relative w-full px-2 py-1.5 rounded-xl bg-yellow-400/15 hover:bg-yellow-400/25 border border-yellow-400/35 text-yellow-200 text-xs font-black flex items-center gap-2 cursor-pointer"><span>🎫</span><span class="sb-txt">Pass</span><span id="pass-claim-badge" class="hidden w-2 h-2 rounded-full bg-rose-500 ml-auto"></span></button>
     <button type="button" id="btn-quests" class="touch-btn relative w-full px-2 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-black flex items-center gap-2 cursor-pointer"><span>📜</span><span class="sb-txt">Quests</span><span id="quests-ready-badge" class="hidden w-2 h-2 rounded-full bg-amber-400 ml-auto"></span></button>
     <button type="button" id="btn-pvp-menu" class="touch-btn w-full px-2 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-black flex items-center gap-2 cursor-pointer"><span>⚔️</span><span id="btn-pvp-label" class="sb-txt">Arena</span></button>
     <button type="button" id="btn-party" class="touch-btn w-full px-2 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-black flex items-center gap-2 cursor-pointer"><span>👥</span><span class="sb-txt">Squad</span></button>
     <button type="button" id="btn-account" class="touch-btn w-full px-2 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 text-xs font-black flex items-center gap-2 cursor-pointer"><span>👤</span><span class="sb-txt">Account</span></button>
-    <button type="button" id="btn-teleport-chill" class="touch-btn w-full px-2 py-1.5 rounded-xl bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/40 text-teal-200 text-xs font-black flex items-center gap-2 cursor-pointer"><span>🍵</span><span class="sb-txt">Zen Lounge</span></button>
+    <button type="button" id="btn-teleport-chill" class="touch-btn w-full px-2 py-1.5 rounded-xl bg-teal-500/25 hover:bg-teal-500/35 border border-teal-400/50 text-teal-200 text-xs font-black flex items-center gap-2 cursor-pointer shadow-sm"><span>🍵</span><span class="sb-txt">Zen Lounge</span></button>
     <div class="grid grid-cols-2 gap-1 pt-1 border-t border-white/10">
       <button type="button" id="btn-audio" class="touch-btn py-1 rounded-lg bg-white/10 text-xs font-bold cursor-pointer"><span id="sound-icon">🔊</span></button>
       <button type="button" id="btn-toggle-touch" class="touch-btn py-1 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">🎮</button>
@@ -76,12 +77,12 @@
     <div class="pt-1 border-t border-white/10">
       <div class="sb-txt text-[9px] font-black uppercase text-stone-400 mb-1 px-1">Emotes (1-6)</div>
       <div class="grid grid-cols-3 gap-1">
-        <button type="button" data-emote-id="bow" title="Bow (1)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🙇</button>
-        <button type="button" data-emote-id="meditate" title="Meditate (2)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🧘</button>
-        <button type="button" data-emote-id="flex" title="Power Flex (3)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🔥</button>
-        <button type="button" data-emote-id="spin" title="Tornado Spin (4)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🌪️</button>
-        <button type="button" data-emote-id="cheer" title="Victory Cheer (5)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🙌</button>
-        <button type="button" data-emote-id="taunt" title="Taunt (6)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">👉</button>
+        <button type="button" data-emote-id="bow" title="Bow / Rei (1)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🙇</button>
+        <button type="button" data-emote-id="meditate" title="Zazen Meditate (2)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🧘</button>
+        <button type="button" data-emote-id="flex" title="Kiai Power Flex (3)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🔥</button>
+        <button type="button" data-emote-id="spin" title="Tatsumaki Spin (4)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🌪️</button>
+        <button type="button" data-emote-id="cheer" title="Banzai Cheer (5)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">🙌</button>
+        <button type="button" data-emote-id="taunt" title="Kamae Challenge (6)" class="emote-trigger-btn touch-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs cursor-pointer">👉</button>
       </div>
     </div>
   </aside>
@@ -96,9 +97,30 @@
 
   <footer class="hidden sm:flex fixed bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none"><div class="glass-panel px-4 py-1.5 rounded-full text-[11px] text-stone-300 font-semibold flex items-center gap-3"><span><b>WASD</b> Move</span><span><b>Space</b> Jump</span><span><b>C/Ctrl</b> Crouch Dodge</span><span><b>Q</b> Dash</span><span><b>LMB/J</b> Punch</span><span><b>RMB/K</b> Kick</span><span><b>Shift</b> Guard</span><span><b>1-6</b> Emotes</span></div></footer>
 
+  <!-- ADMIN CONTROL MODAL (YouBeNooby Only) -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-panel w-full max-w-5xl max-h-[90vh] rounded-3xl border-rose-400/50 flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-rose-950/30">
+        <div>
+          <h2 class="text-lg font-black text-rose-300">🛡️ Omniverse Admin Console &amp; Account Manager</h2>
+          <p class="text-xs text-stone-300">Inspect all accounts, grant all standard items (excluding Admin/Mythic), or selectively assign Admin/Mythic items.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-admin-refresh-cloud" class="touch-btn px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-200 text-xs font-extrabold cursor-pointer">☁️ Refresh Cloud Accounts</button>
+          <button type="button" id="btn-close-admin" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button>
+        </div>
+      </div>
+      <div class="px-4 pt-2 border-b border-white/10 flex flex-wrap gap-4 text-xs font-extrabold bg-black/25">
+        <button type="button" data-admin-tab="accounts" class="admin-tab-btn pb-2.5 border-b-2 border-rose-400 text-rose-300 cursor-pointer">👥 All Accounts (<span id="admin-account-count">0</span>)</button>
+        <button type="button" data-admin-tab="grant" class="admin-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">🎁 Armory &amp; Admin Item Grants</button>
+      </div>
+      <div id="admin-modal-body" class="p-4 space-y-4 overflow-y-auto"></div>
+    </div>
+  </div>
+
   <div id="quests-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"><div class="glass-panel w-full max-w-2xl max-h-[88vh] rounded-3xl border-rose-400/35 flex flex-col overflow-hidden"><div class="p-4 border-b border-white/10 flex items-center justify-between gap-3"><div><h2 class="text-lg font-black text-rose-300">📜 Daily Dojo Quests</h2><p class="text-xs text-stone-400">Resets in <span id="quests-reset-timer" class="text-amber-300 font-mono font-bold">--:--:--</span></p></div><div class="flex items-center gap-2"><button type="button" id="btn-reroll-quests" class="touch-btn px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold cursor-pointer">🔄 Reroll (1 Left)</button><button type="button" id="btn-close-quests" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button></div></div><div id="quests-list-container" class="p-4 space-y-3 overflow-y-auto"></div></div></div>
   <div id="season-pass-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"><div class="glass-panel w-full max-w-4xl max-h-[88vh] rounded-3xl border-yellow-400/40 flex flex-col overflow-hidden"><div class="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-lg font-black text-yellow-300">🎫 Season 1: Sakura &amp; Cyber Pass</h2><p class="text-xs text-stone-400">Tier <span id="pass-tier-label" class="text-amber-300 font-black">1</span>/10 • Pass XP: <span id="pass-xp-label" class="text-sky-300 font-bold">0/150</span> • Balance: <span id="pass-yen-label" class="text-amber-300 font-bold">350 ¥</span></p></div><div class="flex items-center gap-2"><button type="button" id="btn-boost-pass-xp" class="touch-btn px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-extrabold cursor-pointer">+150 Pass XP (100 ¥)</button><button type="button" id="btn-buy-pro-pass" class="touch-btn px-3.5 py-1.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-black cursor-pointer">Unlock Pro Pass • 10,000 ¥</button><button type="button" id="btn-close-pass" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button></div></div><div id="season-pass-tiers" class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto"></div></div></div>
-  <div id="shop-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"><div class="glass-panel w-full max-w-4xl max-h-[88vh] rounded-3xl border-amber-400/35 flex flex-col overflow-hidden"><div class="p-4 border-b border-white/10 flex items-center justify-between gap-3"><div><h2 class="text-lg font-black text-amber-300">🥋 Dojo Armory, Skins &amp; Outfits</h2><p class="text-xs text-stone-400">Balance: <span id="shop-yen-display" class="text-amber-300 font-extrabold">350 ¥</span> • <span id="shop-item-count" class="text-sky-300 font-bold"></span></p></div><div class="flex items-center gap-2"><select id="shop-rarity-filter" class="bg-black/60 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs font-bold text-stone-200"><option value="ALL">All Rarities</option><option value="COMMON">Common</option><option value="RARE">Rare</option><option value="EPIC">Epic</option><option value="LEGENDARY">Legendary</option><option value="MYTHIC">Mythic (Dev)</option></select><button type="button" id="btn-close-shop" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button></div></div><div class="px-4 pt-2 border-b border-white/10 flex flex-wrap gap-4 text-xs font-extrabold"><button type="button" data-shop-tab="gear" class="shop-tab-btn pb-2.5 border-b-2 border-amber-400 text-amber-300 cursor-pointer">Weapons &amp; Gear</button><button type="button" data-shop-tab="skin" class="shop-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Weapon Skins</button><button type="button" data-shop-tab="gi" class="shop-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Karate Gi</button><button type="button" data-shop-tab="headgear" class="shop-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Headgear</button></div><div id="shop-items-grid" class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 overflow-y-auto"></div></div></div>
+  <div id="shop-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"><div class="glass-panel w-full max-w-4xl max-h-[88vh] rounded-3xl border-amber-400/35 flex flex-col overflow-hidden"><div class="p-4 border-b border-white/10 flex items-center justify-between gap-3"><div><h2 class="text-lg font-black text-amber-300">🥋 Dojo Armory, Skins &amp; Outfits</h2><p class="text-xs text-stone-400">Balance: <span id="shop-yen-display" class="text-amber-300 font-extrabold">350 ¥</span> • <span id="shop-item-count" class="text-sky-300 font-bold"></span></p></div><div class="flex items-center gap-2"><select id="shop-rarity-filter" class="bg-black/60 border border-white/20 rounded-xl px-2.5 py-1.5 text-xs font-bold text-stone-200"><option value="ALL">All Rarities</option><option value="COMMON">Common</option><option value="RARE">Rare</option><option value="EPIC">Epic</option><option value="LEGENDARY">Legendary</option><option value="MYTHIC">Mythic (Admin)</option></select><button type="button" id="btn-close-shop" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button></div></div><div class="px-4 pt-2 border-b border-white/10 flex flex-wrap gap-4 text-xs font-extrabold"><button type="button" data-shop-tab="gear" class="shop-tab-btn pb-2.5 border-b-2 border-amber-400 text-amber-300 cursor-pointer">Weapons &amp; Gear</button><button type="button" data-shop-tab="skin" class="shop-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Weapon Skins</button><button type="button" data-shop-tab="gi" class="shop-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Karate Gi</button><button type="button" data-shop-tab="headgear" class="shop-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Headgear</button></div><div id="shop-items-grid" class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 overflow-y-auto"></div></div></div>
   <div id="account-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"><div class="glass-panel w-full max-w-2xl max-h-[88vh] rounded-3xl border-purple-400/35 flex flex-col overflow-hidden"><div class="p-4 border-b border-white/10 flex items-center justify-between"><h2 class="text-lg font-black text-purple-300">👤 Fighter Account &amp; Cloud Sync</h2><button type="button" id="btn-close-account" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button></div><div class="px-4 pt-2 border-b border-white/10 flex gap-5 text-xs font-extrabold"><button type="button" data-acc-tab="profile" class="acc-tab-btn pb-2.5 border-b-2 border-purple-400 text-purple-300 cursor-pointer">Profile &amp; Titles</button><button type="button" data-acc-tab="auth" class="acc-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Sign Up / Log In</button><button type="button" data-acc-tab="supabase" class="acc-tab-btn pb-2.5 border-b-2 border-transparent text-stone-400 cursor-pointer">Supabase Cloud DB</button></div><div id="account-modal-body" class="p-4 space-y-4 overflow-y-auto"></div></div></div>
   <div id="party-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"><div class="glass-panel w-full max-w-xl max-h-[88vh] rounded-3xl border-emerald-400/35 flex flex-col overflow-hidden"><div class="p-4 border-b border-white/10 flex items-center justify-between"><div><h2 class="text-lg font-black text-emerald-300">👥 Dojo Squad (<span id="squad-count-label">1</span>/4)</h2><p class="text-xs text-stone-400">Code: <span id="my-friend-code" class="font-mono text-amber-300 font-bold"></span> <button type="button" id="btn-copy-friend-code" class="ml-1.5 underline text-sky-300 cursor-pointer">Copy</button></p></div><div class="flex items-center gap-2"><button type="button" id="btn-leave-party" class="hidden px-2.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-extrabold cursor-pointer">Disband</button><button type="button" id="btn-close-party" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button></div></div><div class="p-4 space-y-4 overflow-y-auto"><div id="active-squad-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div><div class="flex gap-2"><input id="add-friend-input" type="text" placeholder="Friend Code (e.g. KRT-8080)" class="flex-1 bg-black/50 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white" /><button type="button" id="btn-add-friend" class="touch-btn px-3.5 py-2 rounded-xl bg-emerald-500 text-stone-950 font-extrabold text-xs cursor-pointer">Add</button></div><div id="friends-list-container" class="space-y-2"></div></div></div></div>
   <div id="pvp-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"><div class="glass-panel w-full max-w-3xl max-h-[88vh] rounded-3xl border-sky-400/35 flex flex-col overflow-hidden"><div class="p-4 border-b border-white/10 flex items-center justify-between"><div><h2 class="text-lg font-black text-sky-300">⚔️ Pixel Arena &amp; 3D Maps</h2><p class="text-xs text-stone-400">ELO: <span id="pvp-elo-display" class="text-amber-300 font-extrabold">1000</span> • <span id="selected-map-badge" class="text-emerald-300 font-bold">Active: Sakura Citadel</span></p></div><button type="button" id="btn-close-pvp" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-extrabold cursor-pointer">✕ Close</button></div><div class="p-4 space-y-4 overflow-y-auto"><div class="flex flex-wrap items-center gap-2 bg-white/5 border border-white/10 rounded-2xl p-3"><label class="text-xs font-extrabold text-stone-300">Fighter Name:</label><input id="player-name-input" type="text" maxlength="16" class="bg-black/50 border border-white/20 rounded-xl px-3 py-1.5 text-xs font-bold text-white" /></div><div><div class="text-xs font-black uppercase tracking-wider text-amber-300 mb-2">Choose Arena Map</div><div id="map-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div></div><div><div class="text-xs font-black uppercase tracking-wider text-sky-300 mb-2">Match Modes</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"><button type="button" id="btn-quick-match" class="touch-btn p-3 rounded-2xl bg-sky-500/20 border border-sky-400/50 text-left cursor-pointer"><div class="font-black text-sm text-white">FFA Deathmatch</div><div class="text-[11px] text-sky-200">First to 15 KOs</div></button><button type="button" id="btn-team-clash" class="touch-btn p-3 rounded-2xl bg-indigo-500/20 border border-indigo-400/50 text-left cursor-pointer"><div class="font-black text-sm text-white">Team Clash</div><div class="text-[11px] text-indigo-200">Blue vs Red • 20 KOs</div></button><button type="button" id="btn-duel-match" class="touch-btn p-3 rounded-2xl bg-rose-500/20 border border-rose-400/50 text-left cursor-pointer"><div class="font-black text-sm text-white">1v1 Duel</div><div class="text-[11px] text-rose-200">Fast duel • 5 KOs</div></button></div></div><div class="flex flex-wrap items-center justify-between gap-2 bg-black/40 border border-white/10 rounded-2xl p-3"><div class="flex items-center gap-2 flex-1 min-w-[200px]"><input id="join-room-input" type="text" maxlength="8" placeholder="Room Code" class="bg-black/60 border border-white/20 rounded-xl px-3 py-1.5 text-xs font-mono font-bold text-white uppercase w-32" /><button type="button" id="btn-join-room" class="touch-btn px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 font-extrabold text-xs cursor-pointer">Join Room</button><button type="button" id="btn-create-room" class="touch-btn px-3 py-1.5 rounded-xl bg-white/10 text-white font-extrabold text-xs cursor-pointer">Host Room</button></div><div id="pvp-active-controls" class="hidden"><button type="button" id="btn-leave-pvp" class="touch-btn px-3.5 py-1.5 rounded-xl bg-rose-500 text-white font-extrabold text-xs cursor-pointer">Exit to Dojo</button></div></div></div></div></div>
@@ -120,10 +142,13 @@
       let lastCloudSyncStatus = supabaseConfig.url ? 'Supabase Ready' : 'Local Cloud Active';
 
       const BELT_RANKS = [
-        { name: 'White Belt', color: 0xf8fafc, hex: '#f8fafc', xpNeeded: 100, dmgMult: 1.0 }, { name: 'Yellow Belt', color: 0xfacc15, hex: '#facc15', xpNeeded: 250, dmgMult: 1.12 },
-        { name: 'Orange Belt', color: 0xf97316, hex: '#f97316', xpNeeded: 450, dmgMult: 1.25 }, { name: 'Green Belt', color: 0x22c55e, hex: '#22c55e', xpNeeded: 750, dmgMult: 1.4 },
-        { name: 'Blue Belt', color: 0x2563eb, hex: '#2563eb', xpNeeded: 1150, dmgMult: 1.6 }, { name: 'Brown Belt', color: 0x78350f, hex: '#78350f', xpNeeded: 1700, dmgMult: 1.85 },
-        { name: 'Black Belt', color: 0x111827, hex: '#111827', xpNeeded: 999999, dmgMult: 2.2 }
+        { name: 'White Belt', color: 0xf8fafc, hex: '#f8fafc', xpNeeded: 100, dmgMult: 1.0, lore: 'Shiro-obi: Introduced by Jigorō Kanō in 1883 to symbolize a student’s clean, unclouded mind.' },
+        { name: 'Yellow Belt', color: 0xfacc15, hex: '#facc15', xpNeeded: 250, dmgMult: 1.12, lore: 'Ki-obi: Added in 1920s Europe by Mikonosuke Kawaishi to mark the first sunlight of martial understanding.' },
+        { name: 'Orange Belt', color: 0xf97316, hex: '#f97316', xpNeeded: 450, dmgMult: 1.25, lore: 'Daidai-obi: Represents the growing warmth and strength of foundational stances and strikes.' },
+        { name: 'Green Belt', color: 0x22c55e, hex: '#22c55e', xpNeeded: 750, dmgMult: 1.4, lore: 'Midori-obi: Symbolizes sprouting roots as kata forms and balance take hold.' },
+        { name: 'Blue Belt', color: 0x2563eb, hex: '#2563eb', xpNeeded: 1150, dmgMult: 1.6, lore: 'Ao-obi: Reflects the vast sky as the martial artist expands adaptability and distance control.' },
+        { name: 'Brown Belt', color: 0x78350f, hex: '#78350f', xpNeeded: 1700, dmgMult: 1.85, lore: 'Cha-obi: Senior Kyū rank worn when techniques mature just before Dan-level mastery.' },
+        { name: 'Black Belt', color: 0x111827, hex: '#111827', xpNeeded: 999999, dmgMult: 2.2, lore: 'Kuro-obi (Shodan): Created in 1883 Kodokan; signifies mastery of basics and the true start of lifelong study.' }
       ];
       const RARITY_STYLES = {
         COMMON: { badge: 'bg-stone-700/80 text-stone-200 border-stone-500/40', card: 'border-white/15' }, RARE: { badge: 'bg-sky-500/20 text-sky-300 border-sky-400/40', card: 'border-sky-400/35' },
@@ -133,62 +158,87 @@
 
       function buildCatalog() {
         const gearBase = [
-          ['gear_none', 'Bare Hands', 'COMMON', 0, '#fbbf24', 'Balanced Strikes', 'Classic bare-knuckle karate fundamentals.', 1.0, 1.0, 1.0, 1.0, 0, 0.35, 0, 1.0],
-          ['gear_wraps', 'Crimson Hand Wraps', 'COMMON', 120, '#f87171', '+12% Punch • +5% Speed', 'Tight cotton wraps for crisp jabs.', 1.12, 1.02, 1.05, 1.0, 10, 0.34, 0.05, 1.05],
-          ['gear_shinguards', 'Sparring Shin Guards', 'RARE', 220, '#38bdf8', '+25% Kick • +15 HP', 'Reinforced guards for heavy roundhouses.', 1.05, 1.25, 1.04, 1.05, 15, 0.3, 0.15, 1.1],
-          ['gear_tekko', 'Iron Tekko Knuckles', 'RARE', 340, '#94a3b8', '+30% Punch • Heavy Guard', 'Traditional knuckle plates for close combos.', 1.3, 1.05, 1.02, 1.0, 20, 0.22, 0.2, 1.15],
-          ['gear_tonfa', 'Hardwood Tonfa Pair', 'RARE', 460, '#d97706', '+28% Punch • Fortified Block', 'Okinawan oak batons to deflect strikes.', 1.28, 1.12, 1.06, 1.12, 25, 0.18, 0.22, 1.2],
-          ['gear_shinai', 'Bamboo Shinai', 'EPIC', 620, '#a3e635', '+25% Reach • +10% Speed', 'Flexible split-bamboo training blade.', 1.28, 1.2, 1.1, 1.25, 25, 0.25, 0.25, 1.25],
-          ['gear_sai', 'Twin Steel Sai', 'EPIC', 750, '#cbd5e1', '+38% Punch • +14% Speed', 'Three-pronged daggers for fast counters.', 1.38, 1.22, 1.14, 1.18, 30, 0.16, 0.28, 1.3],
-          ['gear_bostaff', 'Crimson Bo Staff', 'EPIC', 880, '#ef4444', '+35% Reach • +35 HP', 'Hardwood staff sweeping wide arcs.', 1.35, 1.3, 1.08, 1.35, 35, 0.2, 0.35, 1.35],
-          ['gear_nunchaku', 'Thunder Nunchaku', 'EPIC', 1120, '#38bdf8', '+42% Dmg • +18% Speed', 'High-velocity chained batons.', 1.44, 1.38, 1.18, 1.24, 40, 0.2, 0.36, 1.42],
-          ['gear_katana', 'Stormedge Katana', 'LEGENDARY', 1450, '#22d3ee', '+50% Dmg • +20% Speed', 'Tempered ceremonial blade with kinetic hum.', 1.5, 1.45, 1.2, 1.3, 45, 0.18, 0.4, 1.5],
-          ['gear_naginata', 'Crescent Naginata', 'LEGENDARY', 1750, '#f59e0b', '+45% Reach • +50 HP', 'Sweeping polearm of elite champions.', 1.48, 1.5, 1.15, 1.45, 50, 0.2, 0.45, 1.6],
-          ['gear_kusarigama', 'Shadow Kusarigama', 'LEGENDARY', 2100, '#c084fc', '+60% Dmg • 1.75x Rewards', 'Phantom sickle-and-chain relic.', 1.6, 1.55, 1.24, 1.35, 55, 0.15, 0.4, 1.75],
-          ['gear_odachi', 'Celestial Odachi', 'LEGENDARY', 2450, '#60a5fa', '+68% Dmg • +50% Reach', 'Great battlefield blade cleaving the ring.', 1.68, 1.62, 1.18, 1.5, 65, 0.14, 0.5, 1.85],
-          ['gear_dragon_relic', 'Dragon Relic Gauntlets', 'LEGENDARY', 2800, '#facc15', '+75% Dmg • +80 HP • 2x ¥/XP', 'Mythic golden gauntlets radiating dragon fire.', 1.75, 1.75, 1.28, 1.3, 80, 0.12, 0.55, 2.0]
+          ['gear_none', 'Bare Hands', 'COMMON', 0, '#fbbf24', 'Balanced Strikes', 'History: "Karate" originally meant "Tang Hand" before Gichin Funakoshi popularized "Empty Hand" in 1930s Japan—unarmed self-defense forged in the Ryukyu Kingdom.', 1.0, 1.0, 1.0, 1.0, 0, 0.35, 0, 1.0],
+          ['gear_wraps', 'Crimson Hand Wraps', 'COMMON', 120, '#f87171', '+12% Punch • +5% Speed', 'History: Descended from sarashi cloth bindings wrapped around knuckles by Meiji-era fighters and makiwara strike-post trainees to protect metacarpals.', 1.12, 1.02, 1.05, 1.0, 10, 0.34, 0.05, 1.05],
+          ['gear_shinguards', 'Sparring Shin Guards', 'RARE', 220, '#38bdf8', '+25% Kick • +15 HP', 'History: Adopted in 1960s Japanese full-contact knockdown tournaments (Kyokushin & Bogu-tsuki) so fighters could throw full-power roundhouse kicks safely.', 1.05, 1.25, 1.04, 1.05, 15, 0.3, 0.15, 1.1],
+          ['gear_tekko', 'Iron Tekko Knuckles', 'RARE', 340, '#94a3b8', '+30% Punch • Heavy Guard', 'History: Okinawan kobudō knuckle-dusters adapted from iron horse stirrups (abumi) and fishermen’s palm guards during the Ryukyu weapons ban.', 1.3, 1.05, 1.02, 1.0, 20, 0.22, 0.2, 1.15],
+          ['gear_tonfa', 'Hardwood Tonfa Pair', 'RARE', 460, '#d97706', '+28% Punch • Fortified Block', 'History: Originated in Okinawa from wooden millstone handles (tuifa); swung in rapid rotational arcs to deflect bladed strikes with the forearm.', 1.28, 1.12, 1.06, 1.12, 25, 0.18, 0.22, 1.2],
+          ['gear_shinai', 'Bamboo Shinai', 'EPIC', 620, '#a3e635', '+25% Reach • +10% Speed', 'History: Invented in the 18th century by Naganuma Shirōzaemon Kunisato using four bound bamboo slats so samurai could practice full-speed kenjutsu without fatal injury.', 1.28, 1.2, 1.1, 1.25, 25, 0.25, 0.25, 1.25],
+          ['gear_sai', 'Twin Steel Sai', 'EPIC', 750, '#cbd5e1', '+38% Punch • +14% Speed', 'History: Three-pronged metal truncheons carried by Okinawan pechin palace guards in the 17th century to trap sword blades in their curved yoku prongs.', 1.38, 1.22, 1.14, 1.18, 30, 0.16, 0.28, 1.3],
+          ['gear_bostaff', 'Crimson Bo Staff', 'EPIC', 880, '#ef4444', '+35% Reach • +35 HP', 'History: Known in Okinawa as the rokushakubō (six-foot staff); evolved from peasant carrying poles (tenbin) into the cornerstone weapon of Ryukyu kobudō.', 1.35, 1.3, 1.08, 1.35, 35, 0.2, 0.35, 1.35],
+          ['gear_nunchaku', 'Thunder Nunchaku', 'EPIC', 1120, '#38bdf8', '+42% Dmg • +18% Speed', 'History: Linked hardwood sticks derived from Okinawan rice flails and horse bits, immortalized worldwide in 1970s martial arts cinema.', 1.44, 1.38, 1.18, 1.24, 40, 0.2, 0.36, 1.42],
+          ['gear_katana', 'Stormedge Katana', 'LEGENDARY', 1450, '#22d3ee', '+50% Dmg • +20% Speed', 'History: Curved, single-edged Nihontō forged from tamahagane steel in the Muromachi period (1392–1573) for rapid iaijutsu draw-and-cut strikes.', 1.5, 1.45, 1.2, 1.3, 45, 0.18, 0.4, 1.5],
+          ['gear_naginata', 'Crescent Naginata', 'LEGENDARY', 1750, '#f59e0b', '+45% Reach • +50 HP', 'History: Curved polearm wielded by Kamakura-period samurai and onna-musha warrior women to sweep cavalry and hold wide defensive perimeters.', 1.48, 1.5, 1.15, 1.45, 50, 0.2, 0.45, 1.6],
+          ['gear_kusarigama', 'Shadow Kusarigama', 'LEGENDARY', 2100, '#c084fc', '+60% Dmg • 1.75x Rewards', 'History: Edo-period sickle attached to a weighted iron chain (manriki-gusari), designed to entangle an opponent’s spear or sword before closing in.', 1.6, 1.55, 1.24, 1.35, 55, 0.15, 0.4, 1.75],
+          ['gear_odachi', 'Celestial Odachi', 'LEGENDARY', 2450, '#60a5fa', '+68% Dmg • +50% Reach', 'History: Giant 14th-century Nanboku-chō battlefield greatswords exceeding 90 cm in blade length, often slung across the back or dedicated as shrine offerings.', 1.68, 1.62, 1.18, 1.5, 65, 0.14, 0.5, 1.85],
+          ['gear_dragon_relic', 'Dragon Relic Gauntlets', 'LEGENDARY', 2800, '#facc15', '+75% Dmg • +80 HP • 2x ¥/XP', 'History: Inspired by Sengoku-era kote (armored samurai sleeves) inlaid with gilded Ryū dragon motifs symbolizing imperial strength and wisdom.', 1.75, 1.75, 1.28, 1.3, 80, 0.12, 0.55, 2.0]
         ].map(([id, name, rarity, price, swatch, statsLabel, desc, p, k, s, r, hp, mit, kb, rew]) => ({ id, name, rarity, price, swatch, statsLabel, desc, stats: { punchDmgMult: p, kickDmgMult: k, speedMult: s, reachMult: r, maxHpBonus: hp, blockMitigation: mit, knockbackBonus: kb, rewardMult: rew } }));
 
         const skinBase = [
-          ['skin_default', 'Standard Forge', 'COMMON', 0, '#94a3b8', null, 0x000000], ['skin_lacquer_black', 'Obsidian Lacquer', 'COMMON', 150, '#334155', 0x334155, 0x0f172a],
-          ['skin_crimson_oni', 'Crimson Oni Edge', 'RARE', 290, '#ef4444', 0xef4444, 0xb91c1c], ['skin_jade_dragon', 'Jade Dragon Polish', 'RARE', 410, '#10b981', 0x10b981, 0x047857],
-          ['skin_cobalt_storm', 'Cobalt Tempest', 'RARE', 540, '#3b82f6', 0x3b82f6, 0x1d4ed8], ['skin_frostbite', 'Glacial Frostbite', 'EPIC', 760, '#38bdf8', 0x38bdf8, 0x0284c7],
-          ['skin_void_amethyst', 'Void Amethyst', 'EPIC', 1080, '#a855f7', 0xa855f7, 0x6b21a8], ['skin_cyber_pulse', 'Cyber Neon Pulse', 'EPIC', 1320, '#2dd4bf', 0x2dd4bf, 0x0f766e],
-          ['skin_solar_gold', 'Solar Emperor Gold', 'LEGENDARY', 1750, '#facc15', 0xfacc15, 0xca8a04], ['skin_sakura_spirit', 'Sakura Spirit Blossom', 'LEGENDARY', 2250, '#f472b6', 0xf472b6, 0xdb2777],
-          ['skin_celestial_nova', 'Celestial Starfire', 'LEGENDARY', 2650, '#fb923c', 0xfb923c, 0xc2410c]
-        ].map(([id, name, rarity, price, swatch, color, emissive]) => ({ id, name, rarity, price, swatch, statsLabel: `${rarity} Weapon Finish`, color, emissive, desc: `Custom ${name} weapon coating.` }));
+          ['skin_default', 'Standard Forge', 'COMMON', 0, '#94a3b8', null, 0x000000, 'History: Raw oil-quenched steel and plain oak finish used in traditional municipal dōjō training halls.'],
+          ['skin_lacquer_black', 'Obsidian Lacquer', 'COMMON', 150, '#334155', 0x334155, 0x0f172a, 'History: Urushi tree-sap black lacquer, prized since the Jōmon and Edo periods for waterproofing wooden scabbards and armor.'],
+          ['skin_crimson_oni', 'Crimson Oni Edge', 'RARE', 290, '#ef4444', 0xef4444, 0xb91c1c, 'History: Aka-urushi vermilion finish inspired by the Ii clan’s feared "Red Devils" samurai vanguard at Sekigahara (1600).'],
+          ['skin_jade_dragon', 'Jade Dragon Polish', 'RARE', 410, '#10b981', 0x10b981, 0x047857, 'History: Modeled after Chinese-influenced Ryukyuan celadon and jade carvings traded through Naha harbor in the 15th century.'],
+          ['skin_cobalt_storm', 'Cobalt Tempest', 'RARE', 540, '#3b82f6', 0x3b82f6, 0x1d4ed8, 'History: Reflects Japanese aizome indigo dyeing and Hokusai’s Edo-period Prussian blue wave prints.'],
+          ['skin_frostbite', 'Glacial Frostbite', 'EPIC', 760, '#38bdf8', 0x38bdf8, 0x0284c7, 'History: Evokes the winter kan-geiko (midwinter cold training) endured at dawn in snowy northern Japanese dōjōs.'],
+          ['skin_void_amethyst', 'Void Amethyst', 'EPIC', 1080, '#a855f7', 0xa855f7, 0x6b21a8, 'History: Murasaki purple was restricted to the Japanese imperial court under Prince Shōtoku’s Twelve Level Cap and Rank System (603 AD).'],
+          ['skin_cyber_pulse', 'Cyber Neon Pulse', 'EPIC', 1320, '#2dd4bf', 0x2dd4bf, 0x0f766e, 'History: Homage to 1980s Tokyo Shinjuku neon aesthetics that fused traditional bushidō themes with cyberpunk fiction.'],
+          ['skin_solar_gold', 'Solar Emperor Gold', 'LEGENDARY', 1750, '#facc15', 0xfacc15, 0xca8a04, 'History: Inspired by kinpaku gold-leaf gilding used on Momoyama castle screens and ceremonial shōgunate blades.'],
+          ['skin_sakura_spirit', 'Sakura Spirit Blossom', 'LEGENDARY', 2250, '#f472b6', 0xf472b6, 0xdb2777, 'History: Celebrates mono no aware—the samurai ethos viewing falling cherry blossoms as a symbol of fleeting, honorable life.'],
+          ['skin_celestial_nova', 'Celestial Starfire', 'LEGENDARY', 2650, '#fb923c', 0xfb923c, 0xc2410c, 'History: Inspired by ancient Japanese star-blades (Ryūseiken) forged from meteoritic iron found in temple treasuries.']
+        ].map(([id, name, rarity, price, swatch, color, emissive, desc]) => ({ id, name, rarity, price, swatch, statsLabel: `${rarity} Weapon Finish`, color, emissive, desc }));
 
         const giBase = [
-          ['gi_white', 'Classic Dojo Gi', 'COMMON', 0, '#f8fafc', 0xf8fafc, 0xe2e8f0], ['gi_sand', 'Desert Monk Gi', 'COMMON', 140, '#d6d3d1', 0xd6d3d1, 0xa8a29e],
-          ['gi_crimson', 'Crimson Flame Gi', 'RARE', 250, '#ef4444', 0xdc2626, 0xfca5a5], ['gi_navy', 'Midnight Indigo Gi', 'RARE', 320, '#3b82f6', 0x1d4ed8, 0x93c5fd],
-          ['gi_emerald', 'Jade Forest Gi', 'RARE', 440, '#10b981', 0x059669, 0x6ee7b7], ['gi_sakura', 'Sakura Blossom Gi', 'EPIC', 650, '#f472b6', 0xf472b6, 0xfce7f3],
-          ['gi_shadow', 'Shadow Shinobi Gi', 'EPIC', 900, '#334155', 0x1e293b, 0x64748b], ['gi_frost', 'Glacier Temple Gi', 'EPIC', 1100, '#67e8f9', 0x0284c7, 0xe0f2fe],
-          ['gi_cyber', 'Neon Cyber Gi', 'LEGENDARY', 1600, '#2dd4bf', 0x0f172a, 0x2dd4bf], ['gi_shogun', 'Obsidian Shogun Gi', 'LEGENDARY', 2100, '#a855f7', 0x18181b, 0xc084fc],
-          ['gi_gold', 'Imperial Gold Gi', 'LEGENDARY', 2600, '#facc15', 0xeab308, 0xfef08a], ['gi_dragon_emperor', 'Dragon Emperor Robes', 'LEGENDARY', 3100, '#f97316', 0x7c2d12, 0xfde047]
-        ].map(([id, name, rarity, price, swatch, giColor, trimColor]) => ({ id, name, rarity, price, swatch, giColor, trimColor, desc: `Tailored ${name} dojo uniform.` }));
+          ['gi_white', 'Classic Dojo Gi', 'COMMON', 0, '#f8fafc', 0xf8fafc, 0xe2e8f0, 'History: Created around 1907 by Jigorō Kanō from heavy white cotton sashiko weave and adapted by Gichin Funakoshi for karate in 1922.'],
+          ['gi_sand', 'Desert Monk Gi', 'COMMON', 140, '#d6d3d1', 0xd6d3d1, 0xa8a29e, 'History: Unbleached hemp and raw cotton robes worn by traveling Zen monks (unsui) and mountain ascetics (yamabushi).'],
+          ['gi_crimson', 'Crimson Flame Gi', 'RARE', 250, '#ef4444', 0xdc2626, 0xfca5a5, 'History: Dyed with safflower (benibana) pigments once cultivated in Yamagata prefecture for ceremonial martial tunics.'],
+          ['gi_navy', 'Midnight Indigo Gi', 'RARE', 320, '#3b82f6', 0x1d4ed8, 0x93c5fd, 'History: Traditional kendōgi indigo fabric; natural aizome dye acted as an antibacterial and flame-resistant layer for swordsmen.'],
+          ['gi_emerald', 'Jade Forest Gi', 'RARE', 440, '#10b981', 0x059669, 0x6ee7b7, 'History: Inspired by woodland shinobi-shōzoku camouflage dyed dark moss green rather than theatrical pitch black.'],
+          ['gi_sakura', 'Sakura Blossom Gi', 'EPIC', 650, '#f472b6', 0xf472b6, 0xfce7f3, 'History: Pale rose silk-cotton weave worn during spring hanami martial demonstrations in Kyoto and Yoshino.'],
+          ['gi_shadow', 'Shadow Shinobi Gi', 'EPIC', 900, '#334155', 0x1e293b, 0x64748b, 'History: Charcoal-dyed night-watch uniform associated with 15th-century Iga and Kōga espionage clans.'],
+          ['gi_frost', 'Glacier Temple Gi', 'EPIC', 1100, '#67e8f9', 0x0284c7, 0xe0f2fe, 'History: Styled after cold-water misogi purification garments worn beneath sacred Japanese waterfalls.'],
+          ['gi_cyber', 'Neon Cyber Gi', 'LEGENDARY', 1600, '#2dd4bf', 0x0f172a, 0x2dd4bf, 'History: Fuses Edo-period hakama tailoring with futuristic Neo-Tokyo electroluminescent trim.'],
+          ['gi_shogun', 'Obsidian Shogun Gi', 'LEGENDARY', 2100, '#a855f7', 0x18181b, 0xc084fc, 'History: Modeled on formal black-and-purple Kamakura shōgunate court attire (hitatare).'],
+          ['gi_gold', 'Imperial Gold Gi', 'LEGENDARY', 2600, '#facc15', 0xeab308, 0xfef08a, 'History: Woven with kinran gold-brocade threads imported via Nagasaki and Kyoto’s Nishijin textile district.'],
+          ['gi_dragon_emperor', 'Dragon Emperor Robes', 'LEGENDARY', 3100, '#f97316', 0x7c2d12, 0xfde047, 'History: Inspired by Ryukyu Kingdom royal court robes (bingata) worn at Shuri Castle before 1879.']
+        ].map(([id, name, rarity, price, swatch, giColor, trimColor, desc]) => ({ id, name, rarity, price, swatch, giColor, trimColor, desc }));
 
         const hgBase = [
-          ['hg_none', 'Bare Head', 'COMMON', 0, '#a8a29e', 'none', 0xfbbf24], ['hg_headband_red', 'Crimson Hachimaki', 'COMMON', 130, '#ef4444', 'headband', 0xef4444],
-          ['hg_headband_gold', 'Golden Champion Band', 'RARE', 310, '#facc15', 'headband', 0xfacc15], ['hg_straw_hat', 'Ronin Conical Hat', 'RARE', 520, '#eab308', 'straw_hat', 0xd97706],
-          ['hg_oni_mask', 'Crimson Oni Mask', 'EPIC', 850, '#dc2626', 'oni_mask', 0xdc2626], ['hg_kitsune_mask', 'Kitsune Spirit Mask', 'EPIC', 1150, '#f8fafc', 'kitsune_mask', 0xf8fafc],
-          ['hg_cyber_visor', 'Cybernetic Visor', 'LEGENDARY', 1650, '#22d3ee', 'visor', 0x22d3ee], ['hg_samurai_kabuto', 'Shogun Kabuto Crest', 'LEGENDARY', 2200, '#f59e0b', 'kabuto', 0xf59e0b]
-        ].map(([id, name, rarity, price, swatch, style, color]) => ({ id, name, rarity, price, swatch, style, color, desc: `Custom ${name} headgear.` }));
+          ['hg_none', 'Bare Head', 'COMMON', 0, '#a8a29e', 'none', 0xfbbf24, 'History: Standard dojo etiquette requires removing hats and headgear before bowing at the shōmen shrine wall.'],
+          ['hg_headband_red', 'Crimson Hachimaki', 'COMMON', 130, '#ef4444', 'headband', 0xef4444, 'History: Twisted cloth headband worn by samurai beneath helmets to absorb sweat and symbolize unwavering grit (konjō).'],
+          ['hg_headband_gold', 'Golden Champion Band', 'RARE', 310, '#facc15', 'headband', 0xfacc15, 'History: Ceremonial gold-threaded hachimaki awarded to tournament champions in early 20th-century All-Japan budō bouts.'],
+          ['hg_straw_hat', 'Ronin Conical Hat', 'RARE', 520, '#eab308', 'straw_hat', 0xd97706, 'History: Woven sedge jingasa or sandogasa hat worn by masterless rōnin samurai traveling the Tōkaidō road during the Edo peace.'],
+          ['hg_oni_mask', 'Crimson Oni Mask', 'EPIC', 850, '#dc2626', 'oni_mask', 0xdc2626, 'History: Iron menpō half-mask sculpted with fierce demon fangs to secure the helmet cord and intimidate foes in close combat.'],
+          ['hg_kitsune_mask', 'Kitsune Spirit Mask', 'EPIC', 1150, '#f8fafc', 'kitsune_mask', 0xf8fafc, 'History: White fox mask honoring Inari shrines and Kagura sacred dances, symbolizing swift cunning and spiritual protection.'],
+          ['hg_cyber_visor', 'Cybernetic Visor', 'LEGENDARY', 1650, '#22d3ee', 'visor', 0x22d3ee, 'History: Futuristic optical HUD reimagining the samurai maedate crest with tactical rangefinding telemetry.'],
+          ['hg_samurai_kabuto', 'Shogun Kabuto Crest', 'LEGENDARY', 2200, '#f59e0b', 'kabuto', 0xf59e0b, 'History: Laminated iron bowl helmet adorned with a crescent kuwagata crest, worn by Sengoku daimyō commanders on the field.']
+        ].map(([id, name, rarity, price, swatch, style, color, desc]) => ({ id, name, rarity, price, swatch, style, color, desc }));
 
         const rCyc = ['COMMON', 'RARE', 'EPIC', 'LEGENDARY'], hexes = ['#fb7185', '#38bdf8', '#34d399', '#facc15', '#c084fc', '#fb923c', '#2dd4bf', '#a3e635', '#f472b6', '#60a5fa'];
         const pfx = ['Ash', 'Pine', 'Iron', 'Bronze', 'Steel', 'Cobalt', 'Ember', 'Frost', 'Jade', 'Viper', 'Falcon', 'Titan', 'Lotus', 'Eclipse', 'Astral', 'Gale', 'Magma', 'Quartz', 'Cinder', 'Phantom', 'Sovereign', 'Runic', 'Tempest', 'Zenith', 'Apex'];
         const hgStyles = ['headband', 'straw_hat', 'oni_mask', 'kitsune_mask', 'visor', 'kabuto'];
+        const eraNotes = [
+          'Forged in the tradition of 15th-century Ryukyu palace guards.',
+          'Inspired by Edo-period Machi-dōjō town training halls.',
+          'Crafted using Sengoku-era laminated ironworking methods.',
+          'Modeled after Okinawan Naha-te close-quarters conditioning tools.',
+          'Styled after Shuri-te linear speed and posture principles.',
+          'Honors Tomari-te maritime martial traditions of old Okinawa.',
+          'Inspired by Muromachi-period Bizen swordsmith tempering.',
+          'Reflects Kamakura bushidō discipline and austere craftsmanship.'
+        ];
 
         for (let i = 1; i <= 25; i++) {
-          const rar = rCyc[(i - 1) % 4], hex = hexes[i % hexes.length], col = parseInt(hex.slice(1), 16), sc = 1 + i * 0.025;
-          gearBase.push({ id: `gear_ext_${i}`, name: `${pfx[i - 1]} Striker Mk.${i}`, rarity: rar, price: 180 + i * 115, swatch: hex, statsLabel: `+${Math.round((1.15 * sc - 1) * 100)}% Dmg • +${12 + i * 2} HP`, desc: `Expanded armory gear #${i}.`, stats: { punchDmgMult: +(1.15 * sc).toFixed(2), kickDmgMult: +(1.12 * sc).toFixed(2), speedMult: +(1.04 + i * 0.006).toFixed(2), reachMult: +(1.05 + i * 0.012).toFixed(2), maxHpBonus: 12 + i * 2, blockMitigation: 0.2, knockbackBonus: +(0.1 + i * 0.01).toFixed(2), rewardMult: +(1.08 + i * 0.02).toFixed(2) } });
-          skinBase.push({ id: `skin_ext_${i}`, name: `${pfx[i - 1]} Finish`, rarity: rar, price: 160 + i * 95, swatch: hex, statsLabel: `${rar} Finish`, color: col, emissive: col, desc: `Custom weapon finish #${i}.` });
-          giBase.push({ id: `gi_ext_${i}`, name: `${pfx[i - 1]} Gi`, rarity: rar, price: 170 + i * 105, swatch: hex, giColor: col, trimColor: 0xf8fafc, desc: `Expanded dojo uniform #${i}.` });
-          hgBase.push({ id: `hg_ext_${i}`, name: `${pfx[i - 1]} Crest #${i}`, rarity: rar, price: 150 + i * 100, swatch: hex, style: hgStyles[i % hgStyles.length], color: col, desc: `Expanded headgear #${i}.` });
+          const rar = rCyc[(i - 1) % 4], hex = hexes[i % hexes.length], col = parseInt(hex.slice(1), 16), sc = 1 + i * 0.025, era = eraNotes[i % eraNotes.length];
+          gearBase.push({ id: `gear_ext_${i}`, name: `${pfx[i - 1]} Striker Mk.${i}`, rarity: rar, price: 180 + i * 115, swatch: hex, statsLabel: `+${Math.round((1.15 * sc - 1) * 100)}% Dmg • +${12 + i * 2} HP`, desc: `Armory Relic #${i} — ${era}`, stats: { punchDmgMult: +(1.15 * sc).toFixed(2), kickDmgMult: +(1.12 * sc).toFixed(2), speedMult: +(1.04 + i * 0.006).toFixed(2), reachMult: +(1.05 + i * 0.012).toFixed(2), maxHpBonus: 12 + i * 2, blockMitigation: 0.2, knockbackBonus: +(0.1 + i * 0.01).toFixed(2), rewardMult: +(1.08 + i * 0.02).toFixed(2) } });
+          skinBase.push({ id: `skin_ext_${i}`, name: `${pfx[i - 1]} Finish`, rarity: rar, price: 160 + i * 95, swatch: hex, statsLabel: `${rar} Finish`, color: col, emissive: col, desc: `Artisan Finish #${i} — ${era}` });
+          giBase.push({ id: `gi_ext_${i}`, name: `${pfx[i - 1]} Gi`, rarity: rar, price: 170 + i * 105, swatch: hex, giColor: col, trimColor: 0xf8fafc, desc: `Tailored Gi #${i} — ${era}` });
+          hgBase.push({ id: `hg_ext_${i}`, name: `${pfx[i - 1]} Crest #${i}`, rarity: rar, price: 150 + i * 100, swatch: hex, style: hgStyles[i % hgStyles.length], color: col, desc: `Clan Crest #${i} — ${era}` });
         }
-        gearBase.push({ id: 'gear_dev_infinite', name: '∞ Omniverse Gauntlet', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#ff2a85', statsLabel: '∞ DMG • ∞ SPEED • ∞ HP', desc: 'YouBeNooby developer relic.', stats: { punchDmgMult: 999999, kickDmgMult: 999999, speedMult: 2.2, reachMult: 3.0, maxHpBonus: 999999, blockMitigation: 0, knockbackBonus: 2.5, rewardMult: 50 } });
-        skinBase.push({ id: 'skin_dev_infinite', name: '∞ Prism Singularity', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#00f5d4', statsLabel: '∞ AURA • DEV ONLY', color: 0xff00aa, emissive: 0x00f5d4, desc: 'YouBeNooby infinite prism finish.' });
-        giBase.push({ id: 'gi_dev_infinite', name: '∞ Sovereign Gi', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#fde047', giColor: 0x1e1b4b, trimColor: 0xfde047, desc: 'YouBeNooby infinite-stat gi.' });
-        hgBase.push({ id: 'hg_dev_infinite', name: '∞ Crown of YouBeNooby', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#f43f5e', style: 'kabuto', color: 0xfacc15, desc: 'YouBeNooby supreme crown.' });
+        gearBase.push({ id: 'gear_dev_infinite', name: '∞ Omniverse Gauntlet', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#ff2a85', statsLabel: '∞ DMG • ∞ SPEED • ∞ HP', desc: 'History: Secret admin artifact honoring the legendary founders of martial arts across every era.', stats: { punchDmgMult: 999999, kickDmgMult: 999999, speedMult: 2.2, reachMult: 3.0, maxHpBonus: 999999, blockMitigation: 0, knockbackBonus: 2.5, rewardMult: 50 } });
+        skinBase.push({ id: 'skin_dev_infinite', name: '∞ Prism Singularity', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#00f5d4', statsLabel: '∞ AURA • ADMIN ONLY', color: 0xff00aa, emissive: 0x00f5d4, desc: 'History: Mythic admin finish said to refract the light of a thousand dojo lanterns.' });
+        giBase.push({ id: 'gi_dev_infinite', name: '∞ Sovereign Gi', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#fde047', giColor: 0x1e1b4b, trimColor: 0xfde047, desc: 'History: Imperial admin vestment reserved for the grand architect of the arena.' });
+        hgBase.push({ id: 'hg_dev_infinite', name: '∞ Crown of YouBeNooby', rarity: 'MYTHIC', price: 0, devOnly: true, swatch: '#f43f5e', style: 'kabuto', color: 0xfacc15, desc: 'History: Supreme admin kabuto worn only by YouBeNooby.' });
         return { gear: gearBase, skin: skinBase, gi: giBase, headgear: hgBase };
       }
       const SHOP_CATALOG = buildCatalog();
@@ -207,19 +257,19 @@
       ];
 
       const TITLES_CATALOG = [
-        { id: 'title_novice', name: 'Dojo Novice', reqText: 'Starter Title', unlocked: () => true },
-        { id: 'title_brawler', name: 'Tatami Brawler', reqText: '10 Total KOs', unlocked: (u) => (u.stats?.totalKos || 0) >= 10 },
-        { id: 'title_collector', name: 'Armory Collector', reqText: 'Own 6+ Items', unlocked: (u) => ((u.ownedGear?.length || 0) + (u.ownedSkins?.length || 0) + (u.ownedGi?.length || 0) + (u.ownedHeadgear?.length || 0)) >= 6 },
-        { id: 'title_duelist', name: 'Arena Duelist', reqText: '1150+ ELO or 3 Wins', unlocked: (u) => (u.pvp?.elo || 1000) >= 1150 || (u.pvp?.wins || 0) >= 3 },
-        { id: 'title_grandmaster', name: 'Grandmaster', reqText: 'Reach Black Belt', unlocked: (u) => (u.beltIndex || 0) >= 6 },
-        { id: 'title_dev', name: 'Omniverse Architect', reqText: 'YouBeNooby Exclusive', unlocked: (u) => isMasterDevName(u.name) }
+        { id: 'title_novice', name: 'Dojo Novice', reqText: 'Starter Title • "Dōjō" literally means "Place of the Way" (originally Buddhist meditation halls).', unlocked: () => true },
+        { id: 'title_brawler', name: 'Tatami Brawler', reqText: '10 Total KOs • Tatami rush mats became standard martial flooring in Meiji-era Japan.', unlocked: (u) => (u.stats?.totalKos || 0) >= 10 },
+        { id: 'title_collector', name: 'Armory Collector', reqText: 'Own 6+ Items • Honors Okinawan kobudō masters who preserved traditional peasant weapons.', unlocked: (u) => ((u.ownedGear?.length || 0) + (u.ownedSkins?.length || 0) + (u.ownedGi?.length || 0) + (u.ownedHeadgear?.length || 0)) >= 6 },
+        { id: 'title_duelist', name: 'Arena Duelist', reqText: '1150+ ELO or 3 Wins • Inspired by Edo-period taryū-jiai (inter-school challenge duels).', unlocked: (u) => (u.pvp?.elo || 1000) >= 1150 || (u.pvp?.wins || 0) >= 3 },
+        { id: 'title_grandmaster', name: 'Grandmaster', reqText: 'Reach Black Belt • Hanshi / Shihan title bestowed upon senior custodians of a martial lineage.', unlocked: (u) => (u.beltIndex || 0) >= 6 },
+        { id: 'title_dev', name: 'Omniverse Architect', reqText: 'YouBeNooby Exclusive • Creator of the Pixel Arena.', unlocked: (u) => isMasterDevName(u.name) }
       ];
 
       const MAPS_CONFIG = {
-        citadel: { id: 'citadel', name: 'Sakura Citadel', statusFree: 'Center Ring: Sensei • North Deck: Zen Chill Lounge', skyTop: 0x1e1b4b, fogColor: 0x3b2f4a, groundColor: 0x3f6212, ringColor: 0xd97706, blockColor: 0x78350f, trimColor: 0xf59e0b },
-        neon_grid: { id: 'neon_grid', name: 'Neon Cyber Grid', statusFree: 'Cyber Matrix • Jump Pads & North Zen Lounge Active', skyTop: 0x090d16, fogColor: 0x0f172a, groundColor: 0x1e293b, ringColor: 0x06b6d4, blockColor: 0x0f172a, trimColor: 0x22d3ee },
-        volcano_temple: { id: 'volcano_temple', name: 'Magma Caldera', statusFree: 'Volcanic Sanctum • Jump Pads & North Chill Lounge', skyTop: 0x1c0a09, fogColor: 0x29110e, groundColor: 0x44403c, ringColor: 0xea580c, blockColor: 0x292524, trimColor: 0xf97316 },
-        sky_shrine: { id: 'sky_shrine', name: 'Cloud Shrine', statusFree: 'Skyward Sanctuary • Jump Pads & North Tea Deck', skyTop: 0x0c4a6e, fogColor: 0x38bdf8, groundColor: 0x15803d, ringColor: 0xeab308, blockColor: 0xfef3c7, trimColor: 0xeab308 }
+        citadel: { id: 'citadel', name: 'Sakura Citadel', lore: 'History: Modeled after Shuri Castle (14th-century seat of the Ryukyu Kingdom) where Okinawan martial arts flourished.', statusFree: 'Center Ring: Sensei • North Deck: Zen Chill Lounge', skyTop: 0x1e1b4b, fogColor: 0x3b2f4a, groundColor: 0x3f6212, ringColor: 0xd97706, blockColor: 0x78350f, trimColor: 0xf59e0b },
+        neon_grid: { id: 'neon_grid', name: 'Neon Cyber Grid', lore: 'History: Inspired by 1964 Tokyo Budokan—built for the first Olympic judo games and futuristic Neo-Tokyo arenas.', statusFree: 'Cyber Matrix • Jump Pads & North Zen Lounge Active', skyTop: 0x090d16, fogColor: 0x0f172a, groundColor: 0x1e293b, ringColor: 0x06b6d4, blockColor: 0x0f172a, trimColor: 0x22d3ee },
+        volcano_temple: { id: 'volcano_temple', name: 'Magma Caldera', lore: 'History: Inspired by Mount Aso & Sakurajima volcanic shrines where yamabushi ascetics trained in extreme elements.', statusFree: 'Volcanic Sanctum • Jump Pads & North Chill Lounge', skyTop: 0x1c0a09, fogColor: 0x29110e, groundColor: 0x44403c, ringColor: 0xea580c, blockColor: 0x292524, trimColor: 0xf97316 },
+        sky_shrine: { id: 'sky_shrine', name: 'Cloud Shrine', lore: 'History: Inspired by Mount Kōya & 8th-century Heian mountaintop sanctuaries connected by vermilion torii gates.', statusFree: 'Skyward Sanctuary • Jump Pads & North Tea Deck', skyTop: 0x0c4a6e, fogColor: 0x38bdf8, groundColor: 0x15803d, ringColor: 0xeab308, blockColor: 0xfef3c7, trimColor: 0xeab308 }
       };
       const MAP_LAYOUTS = {
         citadel: [{ x: -11, z: -8, w: 3.4, h: 1.8, d: 3.4 }, { x: 11, z: -8, w: 3.4, h: 1.8, d: 3.4 }, { x: -11, z: 9, w: 3.4, h: 1.8, d: 3.4 }, { x: 11, z: 9, w: 3.4, h: 1.8, d: 3.4 }, { x: 0, z: 13.5, w: 4.6, h: 1.3, d: 2.2 }],
@@ -241,11 +291,11 @@
       ];
       const EMOTES_CATALOG = { bow: { id: 'bow', label: '🙇 OSU! RESPECT!', color: '#facc15', duration: 1.8 }, meditate: { id: 'meditate', label: '🧘 ZEN MEDITATION...', color: '#2dd4bf', duration: 4.5 }, flex: { id: 'flex', label: '🔥 MAXIMUM CHI!!', color: '#fb923c', duration: 2.2 }, spin: { id: 'spin', label: '🌪️ TORNADO SPIN!', color: '#38bdf8', duration: 2.0 }, cheer: { id: 'cheer', label: '🙌 DOJO VICTORY!', color: '#34d399', duration: 2.2 }, taunt: { id: 'taunt', label: '👉 BRING IT ON!', color: '#fb7185', duration: 2.0 } };
       const QUEST_POOL = [
-        { id: 'q_kos_3', title: 'Tatami Dominator', desc: 'Land 3 knockouts in sparring or Arena', target: 3, statKey: 'sessionKos', rewardYen: 180, rewardXp: 90 },
-        { id: 'q_hits_15', title: 'Combo Striker', desc: 'Land 15 clean punches or kicks', target: 15, statKey: 'sessionHits', rewardYen: 140, rewardXp: 75 },
-        { id: 'q_kicks_6', title: 'High Kick Specialist', desc: 'Land 6 roundhouse kicks', target: 6, statKey: 'sessionKicks', rewardYen: 150, rewardXp: 80 },
-        { id: 'q_dashes_8', title: 'Swift Footwork', desc: 'Perform 8 chi dashes', target: 8, statKey: 'sessionDashes', rewardYen: 110, rewardXp: 60 },
-        { id: 'q_blocks_5', title: 'Iron Guard & Dodge', desc: 'Block or crouch-dodge 5 attacks', target: 5, statKey: 'sessionBlocks', rewardYen: 130, rewardXp: 70 }
+        { id: 'q_kos_3', title: 'Tatami Dominator', desc: 'Land 3 knockouts in sparring or Arena. (History: In early 1900s jujutsu & karate bouts, decisive "ippon" throws or strikes ended matches immediately.)', target: 3, statKey: 'sessionKos', rewardYen: 180, rewardXp: 90 },
+        { id: 'q_hits_15', title: 'Combo Striker', desc: 'Land 15 clean punches or kicks. (History: "Renzoku-waza" combination drills link linear punches with circular kicks for uninterrupted momentum.)', target: 15, statKey: 'sessionHits', rewardYen: 140, rewardXp: 75 },
+        { id: 'q_kicks_6', title: 'High Kick Specialist', desc: 'Land 6 roundhouse kicks. (History: "Mawashi-geri" was introduced into Shotokan karate in the 1930s by Yoshitaka Funakoshi, inspired by savate.)', target: 6, statKey: 'sessionKicks', rewardYen: 150, rewardXp: 80 },
+        { id: 'q_dashes_8', title: 'Swift Footwork', desc: 'Perform 8 chi dashes. (History: "Tai-sabaki" body-shifting evades attacks without colliding head-on with stronger opponents.)', target: 8, statKey: 'sessionDashes', rewardYen: 110, rewardXp: 60 },
+        { id: 'q_blocks_5', title: 'Iron Guard & Dodge', desc: 'Block or crouch-dodge 5 attacks. (History: "Uke-waza" receiving blocks deflect incoming force at an angle rather than absorbing it flat.)', target: 5, statKey: 'sessionBlocks', rewardYen: 130, rewardXp: 70 }
       ];
       const AI_ROSTER = [
         { id: 'bot_kenji', name: 'Kenji', beltIndex: 2, gearId: 'gear_wraps', skinId: 'skin_crimson_oni', giId: 'gi_crimson', headgearId: 'hg_headband_red', team: 'blue' },
@@ -256,19 +306,57 @@
       ];
 
       function createDefaultProfile(name = 'Guest Fighter', isGuest = true) { return { name, isGuest, emblem: '🥋', friendCode: generateCode('KRT'), yen: 350, xp: 0, beltIndex: 0, equippedTitle: 'title_novice', equippedGear: 'gear_none', equippedSkin: 'skin_default', equippedGi: 'gi_white', equippedHeadgear: 'hg_none', ownedGear: ['gear_none'], ownedSkins: ['skin_default'], ownedGi: ['gi_white'], ownedHeadgear: ['hg_none'], passXp: 0, proPassUnlocked: false, claimedFreeTiers: [], claimedProTiers: [], selectedMap: 'citadel', pvp: { elo: 1000, wins: 0, losses: 0 }, stats: { totalKos: 0, totalHits: 0, sessionKos: 0, sessionHits: 0, sessionKicks: 0, sessionDashes: 0, sessionBlocks: 0 }, friends: [{ code: 'KRT-8080', name: 'Kenji' }, { code: 'KRT-4242', name: 'Sora' }], quests: { rerollsLeft: 1, active: QUEST_POOL.slice(0, 3).map((q) => ({ ...q, progress: 0, claimed: false })) } }; }
+      function mergeProfileSafely(base, saved) {
+        const out = { ...base, ...saved };
+        out.ownedGear = Array.isArray(saved?.ownedGear) ? saved.ownedGear : base.ownedGear;
+        out.ownedSkins = Array.isArray(saved?.ownedSkins) ? saved.ownedSkins : base.ownedSkins;
+        out.ownedGi = Array.isArray(saved?.ownedGi) ? saved.ownedGi : base.ownedGi;
+        out.ownedHeadgear = Array.isArray(saved?.ownedHeadgear) ? saved.ownedHeadgear : base.ownedHeadgear;
+        out.claimedFreeTiers = Array.isArray(saved?.claimedFreeTiers) ? saved.claimedFreeTiers : [];
+        out.claimedProTiers = Array.isArray(saved?.claimedProTiers) ? saved.claimedProTiers : [];
+        out.pvp = { ...base.pvp, ...(saved?.pvp || {}) };
+        out.stats = { ...base.stats, ...(saved?.stats || {}) };
+        if (saved?.quests?.active?.length) {
+          out.quests = {
+            rerollsLeft: saved.quests.rerollsLeft ?? 1,
+            active: saved.quests.active.map((aq) => {
+              const fresh = QUEST_POOL.find((qp) => qp.id === aq.id);
+              return fresh ? { ...fresh, progress: aq.progress || 0, claimed: !!aq.claimed } : aq;
+            })
+          };
+        } else {
+          out.quests = base.quests;
+        }
+        return out;
+      }
       function ensureDevPrivileges(p) { if (!p || !isMasterDevName(p.name)) return p; p.ownedGear = SHOP_CATALOG.gear.map((i) => i.id); p.ownedSkins = SHOP_CATALOG.skin.map((i) => i.id); p.ownedGi = SHOP_CATALOG.gi.map((i) => i.id); p.ownedHeadgear = SHOP_CATALOG.headgear.map((i) => i.id); p.proPassUnlocked = true; p.passXp = Math.max(p.passXp || 0, 1500); if (p.yen < 999999) p.yen = 999999; return p; }
       const loadAccountsDB = () => { try { return JSON.parse(safeStorage.get(ACCOUNTS_DB_KEY) || '{}'); } catch (e) { return {}; } };
       const saveAccountsDB = (db) => safeStorage.set(ACCOUNTS_DB_KEY, JSON.stringify(db));
-      let userProfile = (() => { const active = safeStorage.get(ACTIVE_USER_KEY), db = loadAccountsDB(); return (active && db[active.toLowerCase()]) ? ensureDevPrivileges({ ...createDefaultProfile(active, false), ...db[active.toLowerCase()].profile }) : createDefaultProfile('Guest Fighter', true); })();
+      let userProfile = (() => { const active = safeStorage.get(ACTIVE_USER_KEY), db = loadAccountsDB(); return (active && db[active.toLowerCase()]) ? ensureDevPrivileges(mergeProfileSafely(createDefaultProfile(active, false), db[active.toLowerCase()].profile)) : createDefaultProfile('Guest Fighter', true); })();
+
+      // Seed demo accounts if none exist yet so admin view always shows active accounts
+      (function seedInitialAccountsIfEmpty() {
+        const db = loadAccountsDB();
+        if (Object.keys(db).length === 0) {
+          db['kenji'] = { password: 'dojo', profile: mergeProfileSafely(createDefaultProfile('Kenji', false), { name: 'Kenji', beltIndex: 2, yen: 640, pvp: { elo: 1085, wins: 4, losses: 2 }, stats: { totalKos: 14, totalHits: 92, sessionKos: 0, sessionHits: 0, sessionKicks: 0, sessionDashes: 0, sessionBlocks: 0 } }) };
+          db['sora'] = { password: 'dojo', profile: mergeProfileSafely(createDefaultProfile('Sora', false), { name: 'Sora', beltIndex: 3, yen: 1120, proPassUnlocked: true, pvp: { elo: 1190, wins: 7, losses: 3 }, stats: { totalKos: 26, totalHits: 164, sessionKos: 0, sessionHits: 0, sessionKicks: 0, sessionDashes: 0, sessionBlocks: 0 } }) };
+          saveAccountsDB(db);
+        }
+      })();
 
       function persistUserProfile() { ensureDevPrivileges(userProfile); if (!userProfile.isGuest) { const db = loadAccountsDB(), k = userProfile.name.trim().toLowerCase(); db[k] = { password: db[k]?.password || (isMasterDevName(k) ? MASTER_ACCOUNT_PASS : ''), profile: userProfile }; saveAccountsDB(db); safeStorage.set(ACTIVE_USER_KEY, userProfile.name); } }
+      async function syncAnyProfileToSupabase(prof) {
+        if (!supabaseConfig.url || !supabaseConfig.anonKey || !prof || prof.isGuest) return false;
+        try {
+          const res = await fetch(`${supabaseConfig.url.replace(/\/$/, '')}/rest/v1/dojo_profiles`, { method: 'POST', headers: { apikey: supabaseConfig.anonKey, Authorization: `Bearer ${supabaseConfig.anonKey}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ username: prof.name.toLowerCase(), display_name: prof.name, profile_json: prof, updated_at: new Date().toISOString() }) });
+          return res.ok;
+        } catch (e) { return false; }
+      }
       async function syncProfileToSupabase() {
         if (!supabaseConfig.url || !supabaseConfig.anonKey || userProfile.isGuest) return;
-        try {
-          lastCloudSyncStatus = 'Syncing...';
-          const res = await fetch(`${supabaseConfig.url.replace(/\/$/, '')}/rest/v1/dojo_profiles`, { method: 'POST', headers: { apikey: supabaseConfig.anonKey, Authorization: `Bearer ${supabaseConfig.anonKey}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }, body: JSON.stringify({ username: userProfile.name.toLowerCase(), display_name: userProfile.name, profile_json: userProfile, updated_at: new Date().toISOString() }) });
-          lastCloudSyncStatus = res.ok ? 'Synced to Cloud ✓' : `HTTP ${res.status}`;
-        } catch (e) { lastCloudSyncStatus = 'Offline (Local Saved)'; }
+        lastCloudSyncStatus = 'Syncing...';
+        const ok = await syncAnyProfileToSupabase(userProfile);
+        lastCloudSyncStatus = ok ? 'Synced to Cloud ✓' : 'Offline (Local Saved)';
       }
 
       let soundEnabled = true, audioCtx = null, toastTimer = null;
@@ -279,10 +367,10 @@
           const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain(); osc.connect(g); g.connect(audioCtx.destination);
           const cfg = { punch: ['triangle', 190, 55, 0.22, 0.11], kick: ['sawtooth', 140, 42, 0.26, 0.17], block: ['square', 420, 220, 0.14, 0.09], dodge: ['sine', 280, 170, 0.14, 0.1], dash: ['sine', 360, 720, 0.16, 0.15], boost: ['sine', 420, 880, 0.18, 0.16], jump_pad: ['sine', 280, 960, 0.2, 0.18], ko: ['sine', 440, 660, 0.2, 0.25], buy: ['sine', 520, 780, 0.18, 0.2], emote: ['sine', 480, 640, 0.15, 0.2] }[type] || ['sine', 300, 150, 0.1, 0.1];
           osc.type = cfg[0]; osc.frequency.setValueAtTime(cfg[1], now); osc.frequency.exponentialRampToValueAtTime(cfg[2], now + cfg[4]);
-          g.gain.setValueAtTime(cfg[3], now); g.gain.exponentialRampToValueAtTime(0.01, now + cfg[4]); osc.start(now); osc.stop(now + cfg[4] + 0.01);
+          g.gain.setValueAtTime(cfg[3], now); g.gain.exponentialRampToValueAtTime(0.01, now + cfg[4] + 0.01); osc.start(now); osc.stop(now + cfg[4] + 0.01);
         } catch (e) {}
       }
-      function showToast(msg) { const el = document.getElementById('toast-banner'); el.textContent = msg; el.classList.remove('opacity-0', 'translate-y-4'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-4'), 2500); }
+      function showToast(msg) { const el = document.getElementById('toast-banner'); el.textContent = msg; el.classList.remove('opacity-0', 'translate-y-4'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-4'), 2600); }
       function showCenterBanner(msg) { const w = document.getElementById('center-banner'); document.getElementById('center-banner-text').textContent = msg; w.classList.remove('hidden'); setTimeout(() => w.classList.add('hidden'), 2200); }
       function addKillfeed(killer, victim, method = 'KO') { const box = document.getElementById('killfeed-container'), row = document.createElement('div'); row.className = 'glass-panel px-2.5 py-1 rounded-lg text-[10px] font-extrabold text-stone-200 border-white/15 shadow'; row.innerHTML = `<span class="text-amber-300">${killer}</span> <span class="text-rose-400">[${method}]</span> <span class="text-white">${victim}</span>`; box.prepend(row); while (box.children.length > 4) box.removeChild(box.lastChild); setTimeout(() => row.remove(), 4500); }
       function spawnFloatingDamage(worldPos, text, color = '#fbbf24') { const vec = worldPos.clone().project(camera); if (vec.z > 1) return; const div = document.createElement('div'); div.className = 'floating-dmg text-sm sm:text-base'; div.style.left = `${(vec.x * 0.5 + 0.5) * window.innerWidth}px`; div.style.top = `${(-vec.y * 0.5 + 0.5) * window.innerHeight}px`; div.style.color = color; div.textContent = text; document.getElementById('floating-fx-layer').appendChild(div); setTimeout(() => div.remove(), 900); }
@@ -295,8 +383,9 @@
       const d = 26; Object.assign(dirLight.shadow.camera, { near: 1, far: 85, left: -d, right: d, top: d, bottom: -d }); scene.add(dirLight);
 
       const mapGroup = new THREE.Group(); scene.add(mapGroup);
+      const labelsLayer = document.getElementById('world-labels-layer');
       const ARENA_HALF_SIZE = 22, RING_RADIUS = 7.0;
-      let activeObstacles = [], ambientParticles = [], activeBoostPads = [];
+      let activeObstacles = [], ambientParticles = [], chillParticles = [], activeBoostPads = [], chillZoneLabelEl = null;
       const isPositionInsideAnyBlock = (x, z, pad = 1.1) => activeObstacles.some((b) => x > b.minX - pad && x < b.maxX + pad && z > b.minZ - pad && z < b.maxZ + pad);
       const isInsideChillZone = (pos) => !!pos && Math.hypot(pos.x - CHILL_ZONE.x, pos.z - CHILL_ZONE.z) <= CHILL_ZONE.radius;
 
@@ -307,17 +396,58 @@
       }
 
       function buildChillPavilion() {
+        chillParticles = [];
+        if (chillZoneLabelEl) { chillZoneLabelEl.remove(); chillZoneLabelEl = null; }
+
+        const stoneMat = new THREE.MeshStandardMaterial({ color: 0xa8a29e, roughness: 0.8 });
+        [-7.8, -9.0, -10.2, -11.4].forEach((sz, idx) => {
+          const st = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.72, 0.08, 12), stoneMat);
+          st.position.set(idx % 2 === 0 ? -0.35 : 0.35, 0.04, sz);
+          st.receiveShadow = true;
+          mapGroup.add(st);
+        });
+
         const g = new THREE.Group(); g.position.set(CHILL_ZONE.x, 0, CHILL_ZONE.z);
         const deck = new THREE.Mesh(new THREE.CylinderGeometry(CHILL_ZONE.radius, CHILL_ZONE.radius + 0.3, 0.18, 32), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.75 })); deck.position.y = 0.09; deck.receiveShadow = true; g.add(deck);
-        const border = new THREE.Mesh(new THREE.RingGeometry(CHILL_ZONE.radius - 0.25, CHILL_ZONE.radius + 0.06, 36), new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide })); border.rotation.x = -Math.PI / 2; border.position.y = 0.19; g.add(border);
+        const border = new THREE.Mesh(new THREE.RingGeometry(CHILL_ZONE.radius - 0.28, CHILL_ZONE.radius + 0.12, 36), new THREE.MeshBasicMaterial({ color: 0x2dd4bf, side: THREE.DoubleSide })); border.rotation.x = -Math.PI / 2; border.position.y = 0.19; g.add(border);
+
         const toriiMat = new THREE.MeshStandardMaterial({ color: 0xdc2626 });
-        [-1.6, 1.6].forEach((px) => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.7, 0.28), toriiMat); p.position.set(px, 1.35, CHILL_ZONE.radius - 0.35); g.add(p); });
-        const topBeam = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.26, 0.42), toriiMat); topBeam.position.set(0, 2.72, CHILL_ZONE.radius - 0.35); g.add(topBeam);
+        const lanternMat = new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 1.2 });
+        [-1.6, 1.6].forEach((px) => {
+          const p = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.7, 0.28), toriiMat); p.position.set(px, 1.35, CHILL_ZONE.radius - 0.35); g.add(p);
+          const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.34, 12), lanternMat); lantern.position.set(px, 2.22, CHILL_ZONE.radius - 0.35); g.add(lantern);
+        });
+        const topBeam = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.28, 0.44), toriiMat); topBeam.position.set(0, 2.72, CHILL_ZONE.radius - 0.35); g.add(topBeam);
+        const subBeam = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.16, 0.32), toriiMat); subBeam.position.set(0, 2.28, CHILL_ZONE.radius - 0.35); g.add(subBeam);
+
         const table = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.36, 20), new THREE.MeshStandardMaterial({ color: 0x451a03 })); table.position.y = 0.34; g.add(table);
-        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 0.85 })); orb.position.y = 0.68; g.add(orb);
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 16), new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 1.1 })); orb.position.y = 0.72; g.add(orb);
         const cushMat = new THREE.MeshStandardMaterial({ color: 0x0d9488 });
         [[-1.85, 0], [1.85, 0], [0, -1.85], [0, 1.85]].forEach(([cx, cz]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.6, 0.14, 16), cushMat); c.position.set(cx, 0.24, cz); g.add(c); });
+
+        const trunkMat = new THREE.MeshStandardMaterial({ color: 0x57534e }), blossomMat = new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xdb2777, emissiveIntensity: 0.25 });
+        [[-3.3, -2.5], [3.3, -2.5]].forEach(([tx, tz]) => {
+          const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 1.8, 10), trunkMat); trunk.position.set(tx, 1.0, tz); g.add(trunk);
+          const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95, 1), blossomMat); crown.position.set(tx, 2.2, tz); g.add(crown);
+        });
+
+        const zenLight = new THREE.PointLight(0x2dd4bf, 1.2, 13); zenLight.position.set(0, 2.5, 0); g.add(zenLight);
         mapGroup.add(g);
+
+        const moteGeo = new THREE.BoxGeometry(0.12, 0.12, 0.12), moteMat = new THREE.MeshBasicMaterial({ color: 0x5eead4 });
+        for (let i = 0; i < 16; i++) {
+          const a = Math.random() * Math.PI * 2, r = Math.random() * (CHILL_ZONE.radius - 0.6);
+          const m = new THREE.Mesh(moteGeo, moteMat);
+          m.position.set(CHILL_ZONE.x + Math.cos(a) * r, 0.3 + Math.random() * 2.8, CHILL_ZONE.z + Math.sin(a) * r);
+          m.userData = { speedY: 0.65 + Math.random() * 0.7, phase: Math.random() * Math.PI * 2 };
+          mapGroup.add(m);
+          chillParticles.push(m);
+        }
+
+        chillZoneLabelEl = document.createElement('div');
+        chillZoneLabelEl.className = 'absolute -translate-x-1/2 -translate-y-full text-center pointer-events-none';
+        chillZoneLabelEl.innerHTML = `<div class="px-2.5 py-1 rounded-full bg-teal-950/90 border border-teal-400/70 text-[10px] font-black text-teal-200 whitespace-nowrap shadow-lg">🍵 ZEN CHILL LOUNGE • SAFE ZONE</div>`;
+        labelsLayer.appendChild(chillZoneLabelEl);
       }
 
       function buildBoostPads() {
@@ -337,7 +467,7 @@
       function buildMapEnvironment(mapId) {
         const cfg = MAPS_CONFIG[mapId] || MAPS_CONFIG.citadel;
         while (mapGroup.children.length) mapGroup.remove(mapGroup.children[0]);
-        activeObstacles = []; ambientParticles = []; scene.background = new THREE.Color(cfg.skyTop); scene.fog = new THREE.FogExp2(cfg.fogColor, 0.017);
+        activeObstacles = []; ambientParticles = []; scene.background = new THREE.Color(cfg.skyTop); scene.fog = new THREE.FogExp2(cfg.fogColor, 0.015);
         const ground = new THREE.Mesh(new THREE.BoxGeometry(ARENA_HALF_SIZE * 2, 1, ARENA_HALF_SIZE * 2), new THREE.MeshStandardMaterial({ color: cfg.groundColor, roughness: 0.85 })); ground.position.y = -0.5; ground.receiveShadow = true; mapGroup.add(ground);
         const ring = new THREE.Mesh(new THREE.CylinderGeometry(RING_RADIUS, RING_RADIUS + 0.35, 0.16, 36), new THREE.MeshStandardMaterial({ color: cfg.ringColor, roughness: 0.6 })); ring.position.y = 0.08; ring.receiveShadow = true; mapGroup.add(ring);
         const border = new THREE.Mesh(new THREE.RingGeometry(RING_RADIUS - 0.25, RING_RADIUS + 0.05, 36), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })); border.rotation.x = -Math.PI / 2; border.position.y = 0.17; mapGroup.add(border);
@@ -409,7 +539,6 @@
         return { group, bodyRoot, headGroup, leftArm, rightArm, leftLeg, rightLeg, shieldMesh };
       }
 
-      const labelsLayer = document.getElementById('world-labels-layer');
       let fighters = [], activeSquad = [], gameMode = 'dojo', pvpTimer = 150, pvpTargetKos = 15, roomCode = '', comboCount = 0, comboResetTimer = 0;
 
       function createFighterEntity(cfg) {
@@ -446,7 +575,8 @@
         userProfile.yen += Math.round(baseYen * mult); userProfile.xp += Math.round(baseXp * mult); userProfile.passXp = (userProfile.passXp || 0) + Math.round(baseXp * mult * 0.85);
         while (userProfile.beltIndex < BELT_RANKS.length - 1 && userProfile.xp >= BELT_RANKS[userProfile.beltIndex].xpNeeded) {
           userProfile.xp -= BELT_RANKS[userProfile.beltIndex].xpNeeded; userProfile.beltIndex++;
-          showCenterBanner(`🥋 PROMOTED TO ${BELT_RANKS[userProfile.beltIndex].name.toUpperCase()}!`); playSfx('ko');
+          const nb = BELT_RANKS[userProfile.beltIndex];
+          showCenterBanner(`🥋 PROMOTED TO ${nb.name.toUpperCase()}!`); showToast(nb.lore); playSfx('ko');
         }
         updatePassBadge(); persistUserProfile(); updateHud();
       }
@@ -530,13 +660,16 @@
       function updateHud() {
         const p = fighters.find((f) => f.isPlayer), belt = BELT_RANKS[Math.min(userProfile.beltIndex, BELT_RANKS.length - 1)];
         const gear = findCatalogItem('gear', userProfile.equippedGear), title = TITLES_CATALOG.find((t) => t.id === userProfile.equippedTitle) || TITLES_CATALOG[0];
+        const isDev = isMasterDevName(userProfile.name);
+        document.getElementById('btn-admin-panel').classList.toggle('hidden', !isDev);
         document.getElementById('hud-account-name').textContent = userProfile.name; document.getElementById('hud-avatar-emblem').textContent = userProfile.emblem || '🥋';
         const badge = document.getElementById('hud-account-badge');
-        if (isMasterDevName(userProfile.name)) { badge.textContent = 'DEV ∞'; badge.className = 'text-[9px] px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 font-black uppercase shrink-0'; }
+        if (isDev) { badge.textContent = 'ADMIN ∞'; badge.className = 'text-[9px] px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 font-black uppercase shrink-0'; }
         else if (!userProfile.isGuest) { badge.textContent = 'Synced'; badge.className = 'text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-300 font-bold uppercase shrink-0'; }
         else { badge.textContent = 'Guest'; badge.className = 'text-[9px] px-1.5 py-0.5 rounded bg-stone-700 text-stone-300 font-bold uppercase shrink-0'; }
         document.getElementById('hud-title-badge').textContent = title.name; document.getElementById('hud-gear-name').textContent = gear.name;
         document.getElementById('hud-party-pill').textContent = `Squad ${1 + activeSquad.length}/4`; document.getElementById('belt-swatch').style.backgroundColor = belt.hex; document.getElementById('belt-name').textContent = belt.name;
+        document.getElementById('belt-hud-row').title = belt.lore;
         document.getElementById('xp-text').textContent = `${userProfile.xp}/${belt.xpNeeded}`; document.getElementById('xp-bar').style.width = `${Math.min(100, (userProfile.xp / belt.xpNeeded) * 100)}%`;
         document.getElementById('yen-balance').textContent = userProfile.yen.toLocaleString(); document.getElementById('buff-badge').classList.toggle('hidden', !userProfile.proPassUnlocked);
         const comboEl = document.getElementById('combo-badge'); comboEl.classList.toggle('hidden', comboCount < 2); if (comboCount >= 2) comboEl.textContent = `${comboCount}x COMBO`;
@@ -553,13 +686,14 @@
       function renderShopModal() {
         document.getElementById('shop-yen-display').textContent = `${userProfile.yen.toLocaleString()} ¥`;
         const rf = document.getElementById('shop-rarity-filter').value, grid = document.getElementById('shop-items-grid'), isDev = isMasterDevName(userProfile.name);
-        const list = (SHOP_CATALOG[currentShopTab] || []).filter((it) => (!it.devOnly || isDev) && (rf === 'ALL' || it.rarity === rf));
-        document.getElementById('shop-item-count').textContent = `${list.length} Shown (${SHOP_CATALOG.gear.length + SHOP_CATALOG.skin.length + SHOP_CATALOG.gi.length + SHOP_CATALOG.headgear.length} Total)`;
         const oKey = { gear: 'ownedGear', skin: 'ownedSkins', gi: 'ownedGi', headgear: 'ownedHeadgear' }[currentShopTab], eKey = { gear: 'equippedGear', skin: 'equippedSkin', gi: 'equippedGi', headgear: 'equippedHeadgear' }[currentShopTab];
+        // Show devOnly/MYTHIC items to admin OR to regular accounts if specifically granted by admin
+        const list = (SHOP_CATALOG[currentShopTab] || []).filter((it) => (!it.devOnly || isDev || userProfile[oKey].includes(it.id)) && (rf === 'ALL' || it.rarity === rf));
+        document.getElementById('shop-item-count').textContent = `${list.length} Shown (${SHOP_CATALOG.gear.length + SHOP_CATALOG.skin.length + SHOP_CATALOG.gi.length + SHOP_CATALOG.headgear.length} Total)`;
         grid.innerHTML = list.map((it) => {
           const owned = isDev || userProfile[oKey].includes(it.id), eq = userProfile[eKey] === it.id, rs = RARITY_STYLES[it.rarity] || RARITY_STYLES.COMMON;
           const btn = eq ? `<button disabled class="w-full py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-xs font-black">✓ Equipped</button>` : owned ? `<button type="button" data-act="equip" data-id="${it.id}" class="shop-act w-full py-1.5 rounded-xl bg-sky-500 text-stone-950 text-xs font-black cursor-pointer">Equip</button>` : `<button type="button" data-act="buy" data-id="${it.id}" class="shop-act w-full py-1.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-black cursor-pointer">Buy • ${it.price.toLocaleString()} ¥</button>`;
-          return `<div class="bg-black/45 border ${rs.card} rounded-2xl p-3 flex flex-col justify-between gap-2"><div><div class="flex items-center justify-between mb-1"><span class="text-[10px] px-2 py-0.5 rounded-full border font-black ${rs.badge}">${it.rarity}</span><span class="w-4 h-4 rounded-full border border-white/40" style="background:${it.swatch}"></span></div><div class="font-black text-sm text-white">${it.name}</div>${it.statsLabel ? `<div class="text-[11px] font-extrabold text-amber-300 mt-0.5">${it.statsLabel}</div>` : ''}<p class="text-[11px] text-stone-400 mt-1">${it.desc}</p></div>${btn}</div>`;
+          return `<div class="bg-black/45 border ${rs.card} rounded-2xl p-3 flex flex-col justify-between gap-2"><div><div class="flex items-center justify-between mb-1"><span class="text-[10px] px-2 py-0.5 rounded-full border font-black ${rs.badge}">${it.rarity}${it.devOnly ? ' • ADMIN' : ''}</span><span class="w-4 h-4 rounded-full border border-white/40" style="background:${it.swatch}"></span></div><div class="font-black text-sm text-white">${it.name}</div>${it.statsLabel ? `<div class="text-[11px] font-extrabold text-amber-300 mt-0.5">${it.statsLabel}</div>` : ''}<p class="text-[11px] text-stone-300 leading-relaxed mt-1">${it.desc}</p></div>${btn}</div>`;
         }).join('');
         grid.querySelectorAll('.shop-act').forEach((b) => b.addEventListener('click', () => {
           const it = findCatalogItem(currentShopTab, b.dataset.id);
@@ -570,6 +704,335 @@
       }
       document.querySelectorAll('.shop-tab-btn').forEach((b) => b.addEventListener('click', () => { currentShopTab = b.dataset.shopTab; document.querySelectorAll('.shop-tab-btn').forEach((x) => { x.classList.toggle('border-amber-400', x === b); x.classList.toggle('text-amber-300', x === b); x.classList.toggle('border-transparent', x !== b); x.classList.toggle('text-stone-400', x !== b); }); renderShopModal(); }));
       document.getElementById('shop-rarity-filter').addEventListener('change', renderShopModal);
+
+      // ==================== ADMIN CONSOLE LOGIC ====================
+      let currentAdminTab = 'accounts', selectedAdminTargetKey = '', adminSearchQuery = '', adminGrantCat = 'gear', adminGrantSearch = '', cloudAccountsCache = {};
+
+      function getAllKnownAccountsMap() {
+        const localDb = loadAccountsDB();
+        const combined = {};
+        Object.entries(cloudAccountsCache).forEach(([k, prof]) => {
+          combined[k] = { key: k, source: 'Supabase Cloud', password: localDb[k]?.password || '••••••', profile: mergeProfileSafely(createDefaultProfile(prof.name || k, false), prof) };
+        });
+        Object.entries(localDb).forEach(([k, entry]) => {
+          const merged = mergeProfileSafely(createDefaultProfile(entry.profile?.name || k, false), entry.profile || {});
+          combined[k] = { key: k, source: combined[k] ? 'Local + Cloud' : 'Local DB', password: entry.password || '', profile: ensureDevPrivileges(merged) };
+        });
+        return combined;
+      }
+
+      async function saveTargetAccountProfile(targetKey, updatedProf) {
+        const db = loadAccountsDB();
+        const existingPass = db[targetKey]?.password || (isMasterDevName(targetKey) ? MASTER_ACCOUNT_PASS : 'dojo');
+        ensureDevPrivileges(updatedProf);
+        db[targetKey] = { password: existingPass, profile: updatedProf };
+        saveAccountsDB(db);
+        if (cloudAccountsCache[targetKey]) cloudAccountsCache[targetKey] = updatedProf;
+        if (!userProfile.isGuest && userProfile.name.trim().toLowerCase() === targetKey) {
+          userProfile = updatedProf;
+          persistUserProfile();
+          rebuildPlayerAndEntities();
+        }
+        await syncAnyProfileToSupabase(updatedProf);
+      }
+
+      async function fetchCloudAccountsForAdmin() {
+        if (!supabaseConfig.url || !supabaseConfig.anonKey) return;
+        try {
+          const res = await fetch(`${supabaseConfig.url.replace(/\/$/, '')}/rest/v1/dojo_profiles?select=username,display_name,profile_json`, {
+            headers: { apikey: supabaseConfig.anonKey, Authorization: `Bearer ${supabaseConfig.anonKey}` }
+          });
+          if (res.ok) {
+            const rows = await res.json();
+            cloudAccountsCache = {};
+            rows.forEach((r) => {
+              if (r.username && r.profile_json) cloudAccountsCache[r.username.toLowerCase()] = r.profile_json;
+            });
+          }
+        } catch (e) {}
+      }
+
+      function renderAdminModal() {
+        if (!isMasterDevName(userProfile.name)) return;
+        const body = document.getElementById('admin-modal-body');
+        const allMap = getAllKnownAccountsMap();
+        const allKeys = Object.keys(allMap);
+        document.getElementById('admin-account-count').textContent = allKeys.length;
+        if (!selectedAdminTargetKey || !allMap[selectedAdminTargetKey]) {
+          selectedAdminTargetKey = allKeys.find((k) => !isMasterDevName(k)) || allKeys[0] || '';
+        }
+
+        if (currentAdminTab === 'accounts') {
+          const filtered = allKeys.filter((k) => {
+            const p = allMap[k].profile;
+            const q = adminSearchQuery.trim().toLowerCase();
+            return !q || p.name.toLowerCase().includes(q) || (p.friendCode || '').toLowerCase().includes(q);
+          });
+
+          body.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-black/40 border border-white/10 rounded-2xl p-3">
+              <input id="admin-acc-search" type="text" value="${adminSearchQuery}" placeholder="Search username or friend code..." class="flex-1 min-w-[200px] bg-black/60 border border-white/20 rounded-xl px-3 py-1.5 text-xs font-bold text-white" />
+              <div class="flex items-center gap-2">
+                <input id="admin-new-acc-name" type="text" placeholder="Create player username..." class="bg-black/60 border border-white/20 rounded-xl px-3 py-1.5 text-xs font-bold text-white w-44" />
+                <button type="button" id="btn-admin-create-acc" class="touch-btn px-3 py-1.5 rounded-xl bg-emerald-500 text-stone-950 text-xs font-black cursor-pointer">+ Create Account</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${filtered.map((k) => {
+                const entry = allMap[k], p = entry.profile, belt = BELT_RANKS[Math.min(p.beltIndex || 0, BELT_RANKS.length - 1)];
+                const totalOwned = (p.ownedGear?.length || 0) + (p.ownedSkins?.length || 0) + (p.ownedGi?.length || 0) + (p.ownedHeadgear?.length || 0);
+                const adminOwnedCount = [...(p.ownedGear || []), ...(p.ownedSkins || []), ...(p.ownedGi || []), ...(p.ownedHeadgear || [])].filter((id) => id.includes('dev_infinite')).length;
+                const isSelected = selectedAdminTargetKey === k;
+                return `
+                  <div class="bg-black/50 border ${isSelected ? 'border-rose-400' : 'border-white/15'} rounded-2xl p-3.5 flex flex-col justify-between gap-2.5">
+                    <div>
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-base">${p.emblem || '🥋'}</span>
+                          <span class="font-black text-sm text-white">${p.name}</span>
+                          ${isMasterDevName(p.name) ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/30 text-rose-200 border border-rose-400/50 font-black">ADMIN</span>' : ''}
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-stone-300 font-bold">${entry.source}</span>
+                      </div>
+                      <div class="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
+                        <span class="px-2 py-0.5 rounded bg-white/5 text-stone-200" style="border-left: 3px solid ${belt.hex}">${belt.name}</span>
+                        <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">${(p.yen || 0).toLocaleString()} ¥</span>
+                        <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">ELO ${p.pvp?.elo || 1000}</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">${totalOwned} Items (${adminOwnedCount} Mythic)</span>
+                        ${p.proPassUnlocked ? '<span class="px-2 py-0.5 rounded bg-yellow-400/20 text-yellow-300">🎫 Pro Pass</span>' : ''}
+                      </div>
+                      <div class="text-[10px] text-stone-400 mt-1 font-mono">Code: ${p.friendCode || 'N/A'} • KOs: ${p.stats?.totalKos || 0} • W/L: ${p.pvp?.wins || 0}/${p.pvp?.losses || 0}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-1 border-t border-white/10">
+                      <button type="button" data-k="${k}" class="adm-manage-items flex-1 py-1.5 px-2.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/50 text-rose-100 text-[11px] font-black cursor-pointer">🎁 Manage Items</button>
+                      <button type="button" data-k="${k}" class="adm-quick-give-std py-1.5 px-2.5 rounded-xl bg-amber-400 text-stone-950 text-[11px] font-black cursor-pointer">✨ Give All (No Admin)</button>
+                      <button type="button" data-k="${k}" class="adm-add-yen py-1.5 px-2.5 rounded-xl bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-[11px] font-black cursor-pointer">+5,000 ¥</button>
+                    </div>
+                  </div>`;
+              }).join('') || '<div class="text-xs text-stone-400 col-span-2 text-center py-6">No matching accounts found.</div>'}
+            </div>`;
+
+          document.getElementById('admin-acc-search')?.addEventListener('input', (e) => { adminSearchQuery = e.target.value; renderAdminModal(); });
+          document.getElementById('btn-admin-create-acc')?.addEventListener('click', async () => {
+            const raw = document.getElementById('admin-new-acc-name').value.trim();
+            if (raw.length < 3) return showToast('Enter at least 3 characters!');
+            const k = raw.toLowerCase();
+            if (allMap[k]) return showToast('Account already exists!');
+            const np = createDefaultProfile(raw, false);
+            await saveTargetAccountProfile(k, np);
+            selectedAdminTargetKey = k;
+            playSfx('buy');
+            showToast(`Created account ${raw}!`);
+            renderAdminModal();
+          });
+          body.querySelectorAll('.adm-manage-items').forEach((b) => b.addEventListener('click', () => {
+            selectedAdminTargetKey = b.dataset.k;
+            currentAdminTab = 'grant';
+            document.querySelectorAll('.admin-tab-btn').forEach((x) => {
+              const active = x.dataset.adminTab === 'grant';
+              x.classList.toggle('border-rose-400', active); x.classList.toggle('text-rose-300', active);
+              x.classList.toggle('border-transparent', !active); x.classList.toggle('text-stone-400', !active);
+            });
+            renderAdminModal();
+          }));
+          body.querySelectorAll('.adm-quick-give-std').forEach((b) => b.addEventListener('click', async () => {
+            const entry = allMap[b.dataset.k]; if (!entry) return;
+            const p = entry.profile;
+            const addNonAdmin = (cat, ownedArr) => {
+              const s = new Set(ownedArr || []);
+              SHOP_CATALOG[cat].filter((it) => !it.devOnly && it.rarity !== 'MYTHIC').forEach((it) => s.add(it.id));
+              return Array.from(s);
+            };
+            p.ownedGear = addNonAdmin('gear', p.ownedGear);
+            p.ownedSkins = addNonAdmin('skin', p.ownedSkins);
+            p.ownedGi = addNonAdmin('gi', p.ownedGi);
+            p.ownedHeadgear = addNonAdmin('headgear', p.ownedHeadgear);
+            await saveTargetAccountProfile(b.dataset.k, p);
+            playSfx('ko');
+            showToast(`✨ Granted all standard items (excluding Admin items) to ${p.name}!`);
+            renderAdminModal();
+          }));
+          body.querySelectorAll('.adm-add-yen').forEach((b) => b.addEventListener('click', async () => {
+            const entry = allMap[b.dataset.k]; if (!entry) return;
+            entry.profile.yen = (entry.profile.yen || 0) + 5000;
+            await saveTargetAccountProfile(b.dataset.k, entry.profile);
+            playSfx('buy');
+            showToast(`+5,000 ¥ sent to ${entry.profile.name}!`);
+            renderAdminModal();
+          }));
+        } else {
+          // GRANT ITEMS & ADMIN ITEMS BY SELECTION TAB
+          const targetEntry = allMap[selectedAdminTargetKey];
+          if (!targetEntry) { body.innerHTML = '<div class="text-xs text-stone-400">No accounts available.</div>'; return; }
+          const tp = targetEntry.profile;
+
+          const allAdminItems = [
+            ...SHOP_CATALOG.gear.filter((i) => i.devOnly || i.rarity === 'MYTHIC').map((i) => ({ ...i, _cat: 'gear', _oKey: 'ownedGear', _eKey: 'equippedGear' })),
+            ...SHOP_CATALOG.skin.filter((i) => i.devOnly || i.rarity === 'MYTHIC').map((i) => ({ ...i, _cat: 'skin', _oKey: 'ownedSkins', _eKey: 'equippedSkin' })),
+            ...SHOP_CATALOG.gi.filter((i) => i.devOnly || i.rarity === 'MYTHIC').map((i) => ({ ...i, _cat: 'gi', _oKey: 'ownedGi', _eKey: 'equippedGi' })),
+            ...SHOP_CATALOG.headgear.filter((i) => i.devOnly || i.rarity === 'MYTHIC').map((i) => ({ ...i, _cat: 'headgear', _oKey: 'ownedHeadgear', _eKey: 'equippedHeadgear' }))
+          ];
+
+          const oKeyMap = { gear: 'ownedGear', skin: 'ownedSkins', gi: 'ownedGi', headgear: 'ownedHeadgear' };
+          const eKeyMap = { gear: 'equippedGear', skin: 'equippedSkin', gi: 'equippedGi', headgear: 'equippedHeadgear' };
+          const rawCatItems = adminGrantCat === 'mythic_only'
+            ? allAdminItems
+            : (SHOP_CATALOG[adminGrantCat] || []).map((i) => ({ ...i, _cat: adminGrantCat, _oKey: oKeyMap[adminGrantCat], _eKey: eKeyMap[adminGrantCat] }));
+
+          const visibleItems = rawCatItems.filter((it) => {
+            const q = adminGrantSearch.trim().toLowerCase();
+            return !q || it.name.toLowerCase().includes(q) || it.rarity.toLowerCase().includes(q);
+          });
+
+          body.innerHTML = `
+            <div class="bg-rose-950/35 border border-rose-400/40 rounded-2xl p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+                  <label class="text-xs font-black text-rose-200 shrink-0">Target Account:</label>
+                  <select id="admin-target-select" class="flex-1 bg-black/70 border border-rose-400/40 rounded-xl px-3 py-1.5 text-xs font-black text-white">
+                    ${allKeys.map((k) => `<option value="${k}" ${k === selectedAdminTargetKey ? 'selected' : ''}>${allMap[k].profile.name} (${allMap[k].source})</option>`).join('')}
+                  </select>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="btn-grant-all-non-admin" class="touch-btn px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-black cursor-pointer shadow">✨ Give All (Excluding Admin Items)</button>
+                  <button type="button" id="btn-grant-pro-pass" class="touch-btn px-3 py-1.5 rounded-xl bg-yellow-500/25 border border-yellow-400/50 text-yellow-200 text-xs font-black cursor-pointer">${tp.proPassUnlocked ? '✓ Pro Pass Active' : '🎫 Grant Pro Pass'}</button>
+                  <button type="button" id="btn-grant-black-belt" class="touch-btn px-3 py-1.5 rounded-xl bg-purple-500/25 border border-purple-400/50 text-purple-200 text-xs font-black cursor-pointer">🥋 Max Black Belt</button>
+                </div>
+              </div>
+
+              <div class="bg-black/45 border border-rose-400/30 rounded-xl p-2.5">
+                <div class="text-[11px] font-black text-rose-300 mb-2">👑 Selective Admin / Mythic Items for <span class="text-white underline">${tp.name}</span> (Click to Grant or Revoke):</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
+                  ${allAdminItems.map((mi) => {
+                    const hasIt = (tp[mi._oKey] || []).includes(mi.id);
+                    return `
+                      <button type="button" data-cat="${mi._cat}" data-id="${mi.id}" class="adm-toggle-item p-2 rounded-xl border text-left transition cursor-pointer ${hasIt ? 'bg-rose-500/30 border-rose-400 text-white' : 'bg-black/60 border-white/15 text-stone-300 hover:border-rose-400/50'}">
+                        <div class="flex items-center justify-between text-[10px] font-black">
+                          <span class="text-rose-300">MYTHIC</span>
+                          <span>${hasIt ? '✅ GRANTED' : '➕ GRANT'}</span>
+                        </div>
+                        <div class="text-xs font-black truncate mt-0.5">${mi.name}</div>
+                      </button>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5 text-xs font-extrabold">
+                ${[['gear', 'Weapons & Gear'], ['skin', 'Weapon Skins'], ['gi', 'Karate Gi'], ['headgear', 'Headgear'], ['mythic_only', '👑 Admin/Mythic Only']].map(([cid, clabel]) => `
+                  <button type="button" data-gcat="${cid}" class="adm-gcat-btn px-3 py-1.5 rounded-xl border cursor-pointer ${adminGrantCat === cid ? 'bg-amber-400 text-stone-950 border-amber-300' : 'bg-white/5 text-stone-300 border-white/15'}">${clabel}</button>
+                `).join('')}
+              </div>
+              <input id="admin-item-search" type="text" value="${adminGrantSearch}" placeholder="Filter armory items..." class="bg-black/60 border border-white/20 rounded-xl px-3 py-1.5 text-xs font-bold text-white w-48" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+              ${visibleItems.map((it) => {
+                const owned = (tp[it._oKey] || []).includes(it.id);
+                const rs = RARITY_STYLES[it.rarity] || RARITY_STYLES.COMMON;
+                return `
+                  <div class="bg-black/45 border ${owned ? 'border-emerald-400/50' : rs.card} rounded-2xl p-3 flex flex-col justify-between gap-2">
+                    <div>
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[9px] px-2 py-0.5 rounded-full border font-black ${rs.badge}">${it.rarity}${it.devOnly ? ' • ADMIN' : ''}</span>
+                        <span class="w-3.5 h-3.5 rounded-full border border-white/40" style="background:${it.swatch}"></span>
+                      </div>
+                      <div class="font-black text-xs text-white">${it.name}</div>
+                      <div class="text-[10px] text-amber-300 font-bold mt-0.5">${it.statsLabel || it.rarity}</div>
+                    </div>
+                    <div class="flex gap-1.5">
+                      <button type="button" data-cat="${it._cat}" data-id="${it.id}" class="adm-toggle-item flex-1 py-1.5 rounded-xl text-[11px] font-black cursor-pointer ${owned ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200' : 'bg-sky-500 text-stone-950'}">
+                        ${owned ? '✓ Owned (Click to Revoke)' : '+ Give Item'}
+                      </button>
+                      ${owned ? `<button type="button" data-cat="${it._cat}" data-id="${it.id}" class="adm-equip-item px-2.5 py-1.5 rounded-xl bg-amber-400 text-stone-950 text-[11px] font-black cursor-pointer">Equip</button>` : ''}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>`;
+
+          document.getElementById('admin-target-select')?.addEventListener('change', (e) => { selectedAdminTargetKey = e.target.value; renderAdminModal(); });
+          document.getElementById('admin-item-search')?.addEventListener('input', (e) => { adminGrantSearch = e.target.value; renderAdminModal(); });
+          body.querySelectorAll('.adm-gcat-btn').forEach((b) => b.addEventListener('click', () => { adminGrantCat = b.dataset.gcat; renderAdminModal(); }));
+
+          document.getElementById('btn-grant-all-non-admin')?.addEventListener('click', async () => {
+            const addNonAdmin = (cat, ownedArr) => {
+              const s = new Set(ownedArr || []);
+              SHOP_CATALOG[cat].filter((it) => !it.devOnly && it.rarity !== 'MYTHIC').forEach((it) => s.add(it.id));
+              return Array.from(s);
+            };
+            tp.ownedGear = addNonAdmin('gear', tp.ownedGear);
+            tp.ownedSkins = addNonAdmin('skin', tp.ownedSkins);
+            tp.ownedGi = addNonAdmin('gi', tp.ownedGi);
+            tp.ownedHeadgear = addNonAdmin('headgear', tp.ownedHeadgear);
+            await saveTargetAccountProfile(selectedAdminTargetKey, tp);
+            playSfx('ko');
+            showToast(`✨ Gave ALL standard items (excluding Admin items) to ${tp.name}!`);
+            renderAdminModal();
+          });
+
+          document.getElementById('btn-grant-pro-pass')?.addEventListener('click', async () => {
+            tp.proPassUnlocked = true;
+            tp.passXp = Math.max(tp.passXp || 0, 1500);
+            await saveTargetAccountProfile(selectedAdminTargetKey, tp);
+            playSfx('buy');
+            showToast(`🎫 Granted Pro Pass to ${tp.name}!`);
+            renderAdminModal();
+          });
+
+          document.getElementById('btn-grant-black-belt')?.addEventListener('click', async () => {
+            tp.beltIndex = BELT_RANKS.length - 1;
+            await saveTargetAccountProfile(selectedAdminTargetKey, tp);
+            playSfx('ko');
+            showToast(`🥋 Promoted ${tp.name} to Black Belt!`);
+            renderAdminModal();
+          });
+
+          body.querySelectorAll('.adm-toggle-item').forEach((b) => b.addEventListener('click', async () => {
+            const cat = b.dataset.cat, id = b.dataset.id, oKey = oKeyMap[cat], eKey = eKeyMap[cat];
+            const itemObj = findCatalogItem(cat, id);
+            const arr = tp[oKey] || [];
+            if (arr.includes(id)) {
+              if (isMasterDevName(tp.name)) return showToast('Cannot revoke items from Master Admin account!');
+              tp[oKey] = arr.filter((x) => x !== id);
+              if (tp[eKey] === id) tp[eKey] = SHOP_CATALOG[cat][0].id;
+              if (tp[oKey].length === 0) tp[oKey] = [SHOP_CATALOG[cat][0].id];
+              playSfx('block');
+              showToast(`Revoked ${itemObj.name} from ${tp.name}`);
+            } else {
+              tp[oKey] = [...arr, id];
+              playSfx('buy');
+              showToast(`Granted ${itemObj.name} to ${tp.name}!`);
+            }
+            await saveTargetAccountProfile(selectedAdminTargetKey, tp);
+            renderAdminModal();
+          }));
+
+          body.querySelectorAll('.adm-equip-item').forEach((b) => b.addEventListener('click', async () => {
+            const cat = b.dataset.cat, id = b.dataset.id, eKey = eKeyMap[cat];
+            tp[eKey] = id;
+            await saveTargetAccountProfile(selectedAdminTargetKey, tp);
+            playSfx('buy');
+            showToast(`Equipped ${findCatalogItem(cat, id).name} on ${tp.name}!`);
+            renderAdminModal();
+          }));
+        }
+      }
+
+      document.querySelectorAll('.admin-tab-btn').forEach((b) => b.addEventListener('click', () => {
+        currentAdminTab = b.dataset.adminTab;
+        document.querySelectorAll('.admin-tab-btn').forEach((x) => {
+          x.classList.toggle('border-rose-400', x === b); x.classList.toggle('text-rose-300', x === b);
+          x.classList.toggle('border-transparent', x !== b); x.classList.toggle('text-stone-400', x !== b);
+        });
+        renderAdminModal();
+      }));
+      document.getElementById('btn-admin-refresh-cloud').addEventListener('click', async () => {
+        showToast('☁️ Fetching accounts from Supabase...');
+        await fetchCloudAccountsForAdmin();
+        renderAdminModal();
+        showToast('✓ Account list updated!');
+      });
 
       function renderSeasonPassModal() {
         const px = userProfile.passXp || 0;
@@ -599,7 +1062,7 @@
         c.innerHTML = userProfile.quests.active.map((q) => {
           const pct = Math.min(100, Math.round((q.progress / q.target) * 100)), done = q.progress >= q.target;
           const act = q.claimed ? `<span class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-black">✓ Claimed</span>` : done ? `<button data-qid="${q.id}" class="claim-q px-3 py-1.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-black cursor-pointer">Claim</button>` : `<span class="px-3 py-1.5 rounded-xl bg-white/5 text-stone-400 text-xs font-bold">Active</span>`;
-          return `<div class="bg-black/45 border ${done ? 'border-amber-400/50' : 'border-white/15'} rounded-2xl p-3.5 flex items-center justify-between gap-3"><div class="flex-1"><div class="font-black text-sm text-white">${q.title} <span class="text-[10px] text-amber-300">+${q.rewardYen} ¥ • +${q.rewardXp} XP</span></div><p class="text-xs text-stone-400">${q.desc}</p><div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden mt-2"><div class="h-full bg-rose-400" style="width:${pct}%"></div></div></div><div class="text-right"><div class="text-xs font-mono font-bold mb-1">${q.progress}/${q.target}</div>${act}</div></div>`;
+          return `<div class="bg-black/45 border ${done ? 'border-amber-400/50' : 'border-white/15'} rounded-2xl p-3.5 flex items-center justify-between gap-3"><div class="flex-1"><div class="font-black text-sm text-white">${q.title} <span class="text-[10px] text-amber-300">+${q.rewardYen} ¥ • +${q.rewardXp} XP</span></div><p class="text-xs text-stone-300 leading-relaxed mt-0.5">${q.desc}</p><div class="w-full h-1.5 bg-black/70 rounded-full overflow-hidden mt-2"><div class="h-full bg-rose-400" style="width:${pct}%"></div></div></div><div class="text-right shrink-0"><div class="text-xs font-mono font-bold mb-1">${q.progress}/${q.target}</div>${act}</div></div>`;
         }).join('');
         c.querySelectorAll('.claim-q').forEach((b) => b.addEventListener('click', () => { const q = userProfile.quests.active.find((x) => x.id === b.dataset.qid); if (!q || q.claimed) return; q.claimed = true; awardRewards(q.rewardYen, q.rewardXp); playSfx('buy'); trackQuestProgress('sessionHits', 0); renderQuestsModal(); }));
       }
@@ -609,17 +1072,17 @@
       function renderAccountModal() {
         const body = document.getElementById('account-modal-body');
         if (currentAccTab === 'profile') {
-          const isDev = isMasterDevName(userProfile.name);
-          body.innerHTML = `<div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 flex items-center justify-between"><div><div class="text-sm font-black text-white">${userProfile.emblem} ${userProfile.name} ${isDev ? '<span class="text-xs text-rose-400">[DEV • ALL ITEMS UNLOCKED]</span>' : ''}</div><div class="text-xs text-stone-400">KOs: <b class="text-white">${userProfile.stats.totalKos || 0}</b> • ELO: <b class="text-amber-300">${userProfile.pvp.elo}</b> • ${lastCloudSyncStatus}</div></div>${!userProfile.isGuest ? `<button id="btn-logout-acc" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-black cursor-pointer">Log Out</button>` : ''}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${TITLES_CATALOG.map((t) => { const unl = t.unlocked(userProfile), eq = userProfile.equippedTitle === t.id; return `<div class="bg-black/45 border ${eq ? 'border-purple-400' : 'border-white/10'} rounded-xl p-2.5 flex items-center justify-between"><div><div class="text-xs font-black text-white">${t.name}</div><div class="text-[10px] text-stone-400">${t.reqText}</div></div>${unl ? `<button data-tid="${t.id}" class="eq-title px-2.5 py-1 rounded-lg ${eq ? 'bg-purple-500 text-white' : 'bg-white/10 text-stone-200'} text-[10px] font-black cursor-pointer">${eq ? 'Equipped' : 'Equip'}</button>` : `<span class="text-[10px] text-stone-500">Locked</span>`}</div>`; }).join('')}</div>`;
+          const isDev = isMasterDevName(userProfile.name), curBelt = BELT_RANKS[Math.min(userProfile.beltIndex, BELT_RANKS.length - 1)];
+          body.innerHTML = `<div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-1.5"><div class="flex items-center justify-between"><div><div class="text-sm font-black text-white">${userProfile.emblem} ${userProfile.name} ${isDev ? '<span class="text-xs text-rose-400">[ADMIN • ALL ITEMS UNLOCKED]</span>' : ''}</div><div class="text-xs text-stone-400">KOs: <b class="text-white">${userProfile.stats.totalKos || 0}</b> • ELO: <b class="text-amber-300">${userProfile.pvp.elo}</b> • ${lastCloudSyncStatus}</div></div>${!userProfile.isGuest ? `<button id="btn-logout-acc" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-black cursor-pointer">Log Out</button>` : ''}</div><div class="text-[11px] text-amber-200/90 bg-black/35 rounded-xl px-2.5 py-1.5 border border-amber-400/20"><b>${curBelt.name}:</b> ${curBelt.lore}</div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${TITLES_CATALOG.map((t) => { const unl = t.unlocked(userProfile), eq = userProfile.equippedTitle === t.id; return `<div class="bg-black/45 border ${eq ? 'border-purple-400' : 'border-white/10'} rounded-xl p-2.5 flex items-center justify-between gap-2"><div><div class="text-xs font-black text-white">${t.name}</div><div class="text-[10px] text-stone-300 leading-snug">${t.reqText}</div></div>${unl ? `<button data-tid="${t.id}" class="eq-title px-2.5 py-1 rounded-lg ${eq ? 'bg-purple-500 text-white' : 'bg-white/10 text-stone-200'} text-[10px] font-black cursor-pointer shrink-0">${eq ? 'Equipped' : 'Equip'}</button>` : `<span class="text-[10px] text-stone-500 shrink-0">Locked</span>`}</div>`; }).join('')}</div>`;
           document.getElementById('btn-logout-acc')?.addEventListener('click', () => { safeStorage.set(ACTIVE_USER_KEY, ''); userProfile = createDefaultProfile('Guest Fighter', true); rebuildPlayerAndEntities(); renderAccountModal(); });
           body.querySelectorAll('.eq-title').forEach((b) => b.addEventListener('click', () => { userProfile.equippedTitle = b.dataset.tid; persistUserProfile(); updateHud(); renderAccountModal(); }));
         } else if (currentAccTab === 'auth') {
-          body.innerHTML = `<div class="space-y-3 bg-black/40 border border-white/10 rounded-2xl p-4"><div class="text-xs font-bold text-stone-300">Log in or sign up to save progress &amp; unlock dev privileges.</div><input id="auth-username" type="text" placeholder="Username" class="w-full bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white" /><input id="auth-password" type="password" placeholder="Password" class="w-full bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white" /><div class="flex gap-2"><button id="btn-do-login" class="flex-1 py-2 rounded-xl bg-purple-500 text-white text-xs font-black cursor-pointer">Log In</button><button id="btn-do-signup" class="flex-1 py-2 rounded-xl bg-amber-400 text-stone-950 text-xs font-black cursor-pointer">Sign Up</button></div></div>`;
+          body.innerHTML = `<div class="space-y-3 bg-black/40 border border-white/10 rounded-2xl p-4"><div class="text-xs font-bold text-stone-300">Log in or sign up to save progress &amp; unlock admin privileges.</div><input id="auth-username" type="text" placeholder="Username" class="w-full bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white" /><input id="auth-password" type="password" placeholder="Password" class="w-full bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-xs font-bold text-white" /><div class="flex gap-2"><button id="btn-do-login" class="flex-1 py-2 rounded-xl bg-purple-500 text-white text-xs font-black cursor-pointer">Log In</button><button id="btn-do-signup" class="flex-1 py-2 rounded-xl bg-amber-400 text-stone-950 text-xs font-black cursor-pointer">Sign Up</button></div></div>`;
           document.getElementById('btn-do-login').addEventListener('click', () => {
             const u = document.getElementById('auth-username').value.trim(), pw = document.getElementById('auth-password').value, k = u.toLowerCase(), db = loadAccountsDB();
-            if (k === MASTER_ACCOUNT_KEY && pw === MASTER_ACCOUNT_PASS) { userProfile = ensureDevPrivileges({ ...(db[k]?.profile || createDefaultProfile('YouBeNooby', false)), name: 'YouBeNooby', isGuest: false }); persistUserProfile(); syncProfileToSupabase(); rebuildPlayerAndEntities(); renderAccountModal(); return showCenterBanner('∞ YOUBENOOBY: ALL ARMORY ITEMS UNLOCKED!'); }
+            if (k === MASTER_ACCOUNT_KEY && pw === MASTER_ACCOUNT_PASS) { userProfile = ensureDevPrivileges(mergeProfileSafely(createDefaultProfile('YouBeNooby', false), db[k]?.profile || {})); userProfile.name = 'YouBeNooby'; userProfile.isGuest = false; persistUserProfile(); syncProfileToSupabase(); rebuildPlayerAndEntities(); renderAccountModal(); return showCenterBanner('∞ YOUBENOOBY: ADMIN CONSOLE & ALL ITEMS UNLOCKED!'); }
             if (!db[k] || db[k].password !== pw) return showToast('Invalid username or password!');
-            userProfile = ensureDevPrivileges({ ...createDefaultProfile(u, false), ...db[k].profile, isGuest: false }); persistUserProfile(); syncProfileToSupabase(); rebuildPlayerAndEntities(); renderAccountModal(); showToast(`Logged in as ${u}!`);
+            userProfile = ensureDevPrivileges(mergeProfileSafely(createDefaultProfile(u, false), db[k].profile)); userProfile.isGuest = false; persistUserProfile(); syncProfileToSupabase(); rebuildPlayerAndEntities(); renderAccountModal(); showToast(`Logged in as ${u}!`);
           });
           document.getElementById('btn-do-signup').addEventListener('click', () => {
             const u = document.getElementById('auth-username').value.trim(), pw = document.getElementById('auth-password').value, k = u.toLowerCase(), db = loadAccountsDB();
@@ -648,7 +1111,7 @@
       function renderPvpModal() {
         document.getElementById('pvp-elo-display').textContent = userProfile.pvp.elo; document.getElementById('player-name-input').value = userProfile.name;
         const mg = document.getElementById('map-selector-grid');
-        mg.innerHTML = Object.values(MAPS_CONFIG).map((m) => `<button data-map="${m.id}" class="sel-map p-3 rounded-2xl border ${userProfile.selectedMap === m.id ? 'border-amber-400 bg-amber-500/15' : 'border-white/10 bg-black/40'} text-left cursor-pointer"><div class="flex justify-between font-black text-sm text-white"><span>${m.name}</span>${userProfile.selectedMap === m.id ? '<span class="text-[10px] text-amber-300">ACTIVE</span>' : ''}</div><div class="text-[11px] text-stone-400 mt-0.5">${m.statusFree}</div></button>`).join('');
+        mg.innerHTML = Object.values(MAPS_CONFIG).map((m) => `<button data-map="${m.id}" class="sel-map p-3 rounded-2xl border ${userProfile.selectedMap === m.id ? 'border-amber-400 bg-amber-500/15' : 'border-white/10 bg-black/40'} text-left cursor-pointer"><div class="flex justify-between font-black text-sm text-white"><span>${m.name}</span>${userProfile.selectedMap === m.id ? '<span class="text-[10px] text-amber-300">ACTIVE</span>' : ''}</div><div class="text-[11px] text-amber-200/80 mt-0.5">${m.statusFree}</div><p class="text-[10px] text-stone-300 mt-1 leading-snug">${m.lore}</p></button>`).join('');
         mg.querySelectorAll('.sel-map').forEach((b) => b.addEventListener('click', () => { userProfile.selectedMap = b.dataset.map; persistUserProfile(); buildMapEnvironment(userProfile.selectedMap); rebuildPlayerAndEntities(); renderPvpModal(); }));
         document.getElementById('pvp-active-controls').classList.toggle('hidden', gameMode === 'dojo');
       }
@@ -668,13 +1131,23 @@
       document.getElementById('btn-join-room').addEventListener('click', () => { const rc = document.getElementById('join-room-input').value.trim().toUpperCase(); if (rc) startArenaMode('ffa', 15, rc); });
       document.getElementById('btn-leave-pvp').addEventListener('click', () => { document.getElementById('pvp-modal').classList.add('hidden'); exitPvpToDojo(); });
 
-      [['btn-shop', 'btn-close-shop', 'shop-modal', renderShopModal], ['btn-season-pass', 'btn-close-pass', 'season-pass-modal', renderSeasonPassModal], ['btn-quests', 'btn-close-quests', 'quests-modal', renderQuestsModal], ['btn-account', 'btn-close-account', 'account-modal', renderAccountModal], ['btn-party', 'btn-close-party', 'party-modal', renderPartyModal], ['btn-pvp-menu', 'btn-close-pvp', 'pvp-modal', renderPvpModal], ['btn-scoreboard', 'btn-close-scoreboard', 'scoreboard-overlay', () => { document.getElementById('scoreboard-rows').innerHTML = [...fighters].sort((a, b) => b.kos - a.kos).map((f, i) => `<div class="bg-black/45 border border-white/10 rounded-xl px-3 py-2 flex justify-between text-xs font-black"><span>#${i + 1} <b class="${f.isPlayer ? 'text-amber-300' : 'text-white'}">${f.name}</b></span><span class="text-sky-300">${f.kos} KOs / ${f.deaths} Deaths</span></div>`).join(''); }]].forEach(([o, c, m, fn]) => { document.getElementById(o).addEventListener('click', () => { fn(); document.getElementById(m).classList.remove('hidden'); }); document.getElementById(c).addEventListener('click', () => document.getElementById(m).classList.add('hidden')); });
+      [['btn-admin-panel', 'btn-close-admin', 'admin-modal', async () => { renderAdminModal(); await fetchCloudAccountsForAdmin(); renderAdminModal(); }], ['btn-shop', 'btn-close-shop', 'shop-modal', renderShopModal], ['btn-season-pass', 'btn-close-pass', 'season-pass-modal', renderSeasonPassModal], ['btn-quests', 'btn-close-quests', 'quests-modal', renderQuestsModal], ['btn-account', 'btn-close-account', 'account-modal', renderAccountModal], ['btn-party', 'btn-close-party', 'party-modal', renderPartyModal], ['btn-pvp-menu', 'btn-close-pvp', 'pvp-modal', renderPvpModal], ['btn-scoreboard', 'btn-close-scoreboard', 'scoreboard-overlay', () => { document.getElementById('scoreboard-rows').innerHTML = [...fighters].sort((a, b) => b.kos - a.kos).map((f, i) => `<div class="bg-black/45 border border-white/10 rounded-xl px-3 py-2 flex justify-between text-xs font-black"><span>#${i + 1} <b class="${f.isPlayer ? 'text-amber-300' : 'text-white'}">${f.name}</b></span><span class="text-sky-300">${f.kos} KOs / ${f.deaths} Deaths</span></div>`).join(''); }]].forEach(([o, c, m, fn]) => { document.getElementById(o).addEventListener('click', () => { fn(); document.getElementById(m).classList.remove('hidden'); }); document.getElementById(c).addEventListener('click', () => document.getElementById(m).classList.add('hidden')); });
       document.getElementById('btn-audio').addEventListener('click', () => { soundEnabled = !soundEnabled; document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇'; });
 
       let lastTime = performance.now();
       function updateSimulation(dt) {
         const tNow = performance.now() * 0.001; if (comboResetTimer > 0 && (comboResetTimer -= dt) <= 0) comboCount = 0;
         ambientParticles.forEach((p) => { p.position.y -= p.userData.speedY * dt; p.position.x += Math.sin(tNow + p.userData.phase) * 0.35 * dt; if (p.position.y < 0.2) p.position.y = 10.5; });
+        chillParticles.forEach((m) => { m.position.y += m.userData.speedY * dt; m.rotation.y += dt * 1.8; if (m.position.y > 3.2) m.position.y = 0.25; });
+
+        if (chillZoneLabelEl) {
+          const zProj = new THREE.Vector3(CHILL_ZONE.x, 3.45, CHILL_ZONE.z + CHILL_ZONE.radius - 0.35).project(camera);
+          chillZoneLabelEl.style.display = zProj.z > 1 ? 'none' : 'block';
+          if (zProj.z <= 1) {
+            chillZoneLabelEl.style.left = `${(zProj.x * 0.5 + 0.5) * window.innerWidth}px`;
+            chillZoneLabelEl.style.top = `${(-zProj.y * 0.5 + 0.5) * window.innerHeight}px`;
+          }
+        }
 
         activeBoostPads.forEach((pad) => {
           if (pad.cooldown > 0) { pad.cooldown = Math.max(0, pad.cooldown - dt); pad.topVisual.visible = false; pad.ringMat.color.setHex(0x3f3f46); }
@@ -755,7 +1228,7 @@
 
         if (gameMode === 'dojo' && player) {
           const inRing = Math.hypot(player.pos.x, player.pos.z) <= RING_RADIUS + 0.6, inChill = isInsideChillZone(player.pos);
-          document.getElementById('arena-status').textContent = inChill ? '🍵 Zen Chill Lounge — Safe Zone & Rapid HP/Chi Recovery!' : inRing ? '⚔️ Center Ring Sparring — Defeat Sensei Takeda!' : (MAPS_CONFIG[userProfile.selectedMap] || MAPS_CONFIG.citadel).statusFree;
+          document.getElementById('arena-status').textContent = inChill ? '🍵 Zen Chill Lounge (Chashitsu Tea Sanctuary) — Safe Zone & Rapid Recovery!' : inRing ? '⚔️ Center Ring Sparring — Defeat Sensei Takeda!' : (MAPS_CONFIG[userProfile.selectedMap] || MAPS_CONFIG.citadel).statusFree;
         }
         if (player) {
           const dist = 9.2, hD = dist * Math.cos(camPitch), vD = dist * Math.sin(camPitch);
