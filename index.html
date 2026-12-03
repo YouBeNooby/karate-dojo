@@ -6,6 +6,7 @@
   <title>3D Karate Dojo: Pixel Arena</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     html, body { margin: 0; padding: 0; overflow: hidden; background: #090d16; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
     .glass-panel { background: rgba(15, 23, 42, 0.74); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.12); }
@@ -13,10 +14,22 @@
     .touch-btn:active { transform: scale(0.94); }
     .floating-dmg { position: absolute; font-weight: 900; pointer-events: none; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); animation: floatUp 0.9s ease-out forwards; transform: translate(-50%, -50%); }
     @keyframes floatUp { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.9); } 100% { opacity: 0; transform: translate(-50%, -145%) scale(1.15); } }
+    body.hud-minimized #hud-player-card,
+    body.hud-minimized #hud-arena-card,
+    body.hud-minimized #right-quick-dock,
+    body.hud-minimized #left-quick-dock,
+    body.hud-minimized #killfeed-container,
+    body.hud-minimized footer { display: none !important; }
+
   </style>
 </head>
 <body>
   <canvas id="game-canvas" class="fixed inset-0 w-full h-full block"></canvas>
+
+  <!-- HUD minimize / restore control from the older HUD update -->
+  <button type="button" id="btn-toggle-hud" title="Minimize / Show HUD (H)" class="touch-btn fixed top-2.5 right-2.5 z-30 glass-panel hover:bg-white/15 border-white/25 px-3 py-1.5 rounded-xl text-[11px] font-black text-amber-200 flex items-center gap-1.5 cursor-pointer shadow-lg">
+    <span id="hud-toggle-icon">👁️</span><span id="hud-toggle-label">Hide HUD [H]</span>
+  </button>
 
   <!-- FIRST-PERSON RETICLE -->
   <div id="fp-crosshair" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none flex items-center justify-center">
@@ -31,8 +44,8 @@
   <div id="toast-banner" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full glass-panel border-amber-400/40 text-xs sm:text-sm font-black text-amber-200 shadow-xl pointer-events-none opacity-0 translate-y-4 transition-all duration-200"></div>
   <div id="center-banner" class="hidden fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none"><div id="center-banner-text" class="px-6 py-3 rounded-2xl bg-black/85 border-2 border-amber-400 text-amber-300 font-black text-base sm:text-xl tracking-wide shadow-2xl text-center"></div></div>
 
-  <header class="fixed top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
-    <div class="glass-panel rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col gap-1.5 min-w-[235px] sm:min-w-[290px] pointer-events-auto shadow-lg">
+  <header class="fixed top-2.5 left-2.5 right-32 z-20 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
+    <div id="hud-player-card" class="glass-panel rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5 flex flex-col gap-1.5 min-w-[235px] sm:min-w-[290px] pointer-events-auto shadow-lg">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span id="hud-avatar-emblem" class="text-lg">🥋</span>
@@ -52,6 +65,7 @@
         <div class="flex-1 h-1.5 bg-black/70 rounded-full overflow-hidden"><div id="xp-bar" class="h-full bg-amber-400" style="width:0%"></div></div><span id="xp-text" class="text-stone-400 font-mono">0/100</span>
       </div>
       <div class="flex flex-wrap gap-1 empty:hidden">
+        <span id="online-hud-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-black">🌐 ONLINE</span>
         <span id="clan-hud-badge" class="hidden px-2 py-0.5 rounded-full bg-violet-500/25 border border-violet-400/50 text-violet-200 text-[9px] font-black">⛩️ CLAN</span>
         <span id="pet-hud-badge" class="hidden px-2 py-0.5 rounded-full bg-fuchsia-500/25 border border-fuchsia-400/50 text-fuchsia-200 text-[9px] font-black">🐾 PET</span>
         <span id="buff-badge" class="hidden px-2 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-400/40 text-yellow-300 text-[9px] font-black">🎫 PRO PASS</span>
@@ -63,7 +77,7 @@
         <span id="pad-buff-badge" class="hidden px-2 py-0.5 rounded-full bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[9px] font-black">⚡ BOOST</span>
       </div>
     </div>
-    <div class="glass-panel rounded-2xl px-3.5 py-2 text-center pointer-events-auto shadow-lg mx-auto sm:mx-0">
+    <div id="hud-arena-card" class="glass-panel rounded-2xl px-3.5 py-2 text-center pointer-events-auto shadow-lg mx-auto sm:mx-0">
       <div class="flex items-center justify-center gap-2"><span id="mode-subtitle" class="text-xs sm:text-sm font-black text-amber-300">Sakura Citadel</span><button type="button" id="btn-scoreboard" class="hidden px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-amber-200 text-[10px] font-black cursor-pointer">📊 Standings</button></div>
       <div id="arena-status" class="text-[10px] sm:text-xs text-stone-300 font-semibold">Center Ring: Sensei • North Boards: XP • Outer Bridges: 12 Boss Shrines</div>
       <div id="pvp-round-hud" class="hidden mt-1 pt-1 border-t border-white/10 flex items-center justify-center gap-3 text-xs font-black"><span class="text-emerald-300">YOU: <span id="pvp-my-wins">0</span></span><span id="pvp-room-tag" class="font-mono text-amber-300">02:30</span><span class="text-rose-400">RIVAL: <span id="pvp-opp-wins">0</span></span></div>
@@ -306,6 +320,12 @@
       // Internal Supabase Configuration (code-only)
       const SUPABASE_URL = 'https://hhravswdjulmiithkjwj.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_LKnLKuisJyOwJ3n9b_-rRw_7Co3bMIl';
+
+      // Supabase Realtime multiplayer. The existing map/game systems remain the source of truth.
+      const realtimeClient = window.supabase?.createClient
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { realtime: { params: { eventsPerSecond: 30 } } })
+        : null;
+
 
       const ACCOUNTS_DB_KEY = 'dojo_pixel_arena_accounts_v1', ACTIVE_USER_KEY = 'dojo_pixel_arena_active_user_v1';
       const MASTER_ACCOUNT_KEY = 'youbenooby', MASTER_ACCOUNT_PASS = '1234@Go!!', SEASON_PASS_PRO_PRICE = 10000;
@@ -1413,6 +1433,179 @@
       }
 
       let fighters = [], activeSquad = [], gameMode = 'dojo', pvpTimer = 150, pvpTargetKos = 15, roomCode = '', comboCount = 0, comboResetTimer = 0;
+      let onlineChannel = null, onlineRoomName = '', onlineRoomActive = false;
+      const onlineClientId = `fighter_${(window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2) + Date.now()).replace(/-/g, '').slice(0, 24)}`;
+      const remoteFighters = new Map();
+      let lastOnlineStateAt = 0;
+
+      function sendOnlineEvent(event, payload) {
+        if (!onlineChannel || !onlineRoomActive) return;
+        onlineChannel.send({ type: 'broadcast', event, payload }).catch((err) => console.warn('Realtime send failed:', err));
+      }
+
+      function removeRemoteFighter(id) {
+        const f = remoteFighters.get(id);
+        if (!f) return;
+        scene.remove(f.rig.group);
+        f.labelEl?.remove();
+        fighters = fighters.filter((x) => x !== f);
+        remoteFighters.delete(id);
+      }
+
+      function upsertRemoteFighterState(data) {
+        if (!data || !data.id || data.id === onlineClientId || !onlineRoomActive) return;
+        let f = remoteFighters.get(data.id);
+        if (!f) {
+          f = createFighterEntity({
+            id: `remote_${data.id}`, onlineId: data.id, name: String(data.name || 'Online Fighter').slice(0, 18),
+            isRemotePlayer: true, beltIndex: Math.max(0, Math.min(6, Number(data.beltIndex) || 0)),
+            gearId: data.gearId || 'gear_none', skinId: data.skinId || 'skin_default',
+            giId: data.giId || 'gi_white', headgearId: data.headgearId || 'hg_none',
+            x: Number(data.x) || 0, z: Number(data.z) || -5
+          });
+          f.pos.set(Number(data.x) || 0, Number(data.y) || 0, Number(data.z) || -5);
+          f.rig.group.position.copy(f.pos);
+          f.targetPos = f.pos.clone();
+          f.targetYaw = Number(data.yaw) || 0;
+          f.lastOnlineSeen = performance.now();
+          remoteFighters.set(data.id, f);
+          fighters.push(f);
+          addKillfeed(`${f.name} joined the room`, 'ONLINE');
+        }
+        f.lastOnlineSeen = performance.now();
+        // Rebuild the remote fighter mesh when the player changes cosmetics or weapons.
+        // This uses the exact same catalog + 3D model builder as the local player.
+        const appearance = {
+          gearId: data.gearId || 'gear_none', skinId: data.skinId || 'skin_default',
+          giId: data.giId || 'gi_white', headgearId: data.headgearId || 'hg_none',
+          beltIndex: Math.max(0, Math.min(6, Number(data.beltIndex) || 0))
+        };
+        const appearanceChanged = f.gearId !== appearance.gearId || f.skinId !== appearance.skinId ||
+          f.giId !== appearance.giId || f.headgearId !== appearance.headgearId || f.beltIndex !== appearance.beltIndex;
+        if (appearanceChanged) {
+          const oldGroup = f.rig.group;
+          scene.remove(oldGroup);
+          oldGroup.traverse((obj) => {
+            if (obj.geometry) obj.geometry.dispose();
+            if (obj.material) (Array.isArray(obj.material) ? obj.material : [obj.material]).forEach((m) => m.dispose());
+          });
+          f.gearId = appearance.gearId; f.skinId = appearance.skinId;
+          f.giId = appearance.giId; f.headgearId = appearance.headgearId; f.beltIndex = appearance.beltIndex;
+          f.rig = buildFighterMesh({ id: f.id, ...appearance });
+          f.rig.group.position.copy(f.pos);
+          const gear = findCatalogItem('gear', f.gearId);
+          const nextMaxHp = 100 + (gear.stats?.maxHpBonus || 0) + f.beltIndex * 12;
+          f.hp = Math.min(nextMaxHp, f.hp);
+          f.maxHp = nextMaxHp;
+        }
+        if (data.name && f.name !== data.name) {
+          f.name = String(data.name).slice(0, 18);
+          f.labelEl.innerHTML = `<div class="px-2 py-0.5 rounded-full bg-black/80 border border-white/15 text-[10px] font-black text-white whitespace-nowrap shadow">${f.name}</div><div class="w-16 h-1.5 bg-black/80 rounded-full overflow-hidden mx-auto mt-0.5"><div class="hp-fill h-full bg-rose-500" style="width:100%"></div></div>`;
+          f.hpFillEl = f.labelEl.querySelector('.hp-fill');
+        }
+        f.targetPos.set(Number(data.x) || 0, Number(data.y) || 0, Number(data.z) || 0);
+        f.targetYaw = Number(data.yaw) || 0;
+        f.hp = Math.max(0, Math.min(f.maxHp, Number(data.hp) || f.maxHp));
+        f.isGuarding = !!data.guarding;
+        f.isCrouching = !!data.crouching;
+        f.attackType = data.attackType === 'kick' ? 'kick' : data.attackType === 'punch' ? 'punch' : null;
+        f.attackTimer = Math.max(0, Math.min(0.5, Number(data.attackTimer) || 0));
+        f.emoteId = EMOTES_CATALOG[data.emoteId] ? data.emoteId : null;
+        f.emoteTimer = Math.max(0, Math.min(5, Number(data.emoteTimer) || 0));
+        f.guardCooldown = Math.max(0, Number(data.guardCooldown) || 0);
+        f.speedBoostTimer = Math.max(0, Math.min(8, Number(data.speedBoostTimer) || 0));
+        f.powerBoostTimer = Math.max(0, Math.min(8, Number(data.powerBoostTimer) || 0));
+        f.kos = Math.max(0, Number(data.kos) || 0);
+        f.deaths = Math.max(0, Number(data.deaths) || 0);
+        f.rig.group.visible = !data.respawning;
+        if (f.labelEl) f.labelEl.style.display = data.respawning ? 'none' : 'block';
+      }
+
+      function broadcastOnlineState(force = false) {
+        if (!onlineRoomActive || !onlineChannel) return;
+        const now = performance.now();
+        if (!force && now - lastOnlineStateAt < 75) return;
+        lastOnlineStateAt = now;
+        const p = fighters.find((f) => f.isPlayer);
+        if (!p) return;
+        sendOnlineEvent('player_state', {
+          id: onlineClientId, name: userProfile.name, beltIndex: userProfile.beltIndex,
+          gearId: userProfile.equippedGear, skinId: userProfile.equippedSkin,
+          giId: userProfile.equippedGi, headgearId: userProfile.equippedHeadgear,
+          x: p.pos.x, y: p.pos.y, z: p.pos.z, yaw: p.yaw, hp: p.hp,
+          guarding: p.isGuarding, crouching: p.isCrouching,
+          attackType: p.attackType, attackTimer: p.attackTimer,
+          emoteId: p.emoteId, emoteTimer: p.emoteTimer,
+          guardCooldown: p.guardCooldown, speedBoostTimer: p.speedBoostTimer,
+          powerBoostTimer: p.powerBoostTimer, chi: p.chi, maxHp: p.maxHp,
+          respawning: p.respawnTimer > 0, kos: p.kos, deaths: p.deaths
+        });
+      }
+
+      function setOnlineHudBadge(active) {
+        const badge = document.getElementById('online-hud-badge');
+        if (badge) badge.classList.toggle('hidden', !active);
+      }
+
+      async function connectOnlineRoom(code) {
+        if (!realtimeClient) { showToast('Multiplayer could not load. Check your internet connection and reload.'); return false; }
+        const clean = String(code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12);
+        if (!clean) { showToast('Enter a valid room code.'); return false; }
+        if (onlineChannel) {
+          const old = onlineChannel; onlineChannel = null;
+          try { await realtimeClient.removeChannel(old); } catch (e) { console.warn(e); }
+        }
+        onlineRoomName = clean;
+        onlineRoomActive = true;
+        setOnlineHudBadge(true);
+        remoteFighters.clear();
+        onlineChannel = realtimeClient.channel(`pixel_arena_pvp:${clean}`, { config: { presence: { key: onlineClientId }, broadcast: { self: false } } });
+        onlineChannel
+          .on('broadcast', { event: 'player_state' }, ({ payload }) => upsertRemoteFighterState(payload))
+          .on('broadcast', { event: 'player_hit' }, ({ payload }) => {
+            if (!payload || payload.targetId !== onlineClientId || !onlineRoomActive) return;
+            const me = fighters.find((f) => f.isPlayer);
+            if (!me || me.respawnTimer > 0 || isInsideChillZone(me.pos)) return;
+            const attacker = remoteFighters.get(payload.attackerId) || { id: `remote_${payload.attackerId || 'unknown'}`, name: payload.attackerName || 'Rival', isPlayer: false, isAlly: false, isMiniBoss: false, kos: 0, attackType: payload.attackType || 'punch', team: null };
+            const dmg = Math.max(1, Math.min(45, Math.round(Number(payload.dmg) || 10)));
+            me.hp = Math.max(0, me.hp - dmg);
+            me.vel.x += Math.max(-16, Math.min(16, Number(payload.kbX) || 0));
+            me.vel.z += Math.max(-16, Math.min(16, Number(payload.kbZ) || 0));
+            me.stunTimer = 0.18;
+            spawnFloatingDamage(me.pos.clone().add(new THREE.Vector3(0, 2.4, 0)), `-${dmg}`, '#fb7185');
+            playSfx('punch');
+            if (me.hp <= 0) handleKnockout(attacker, me);
+            updateHud();
+            broadcastOnlineState(true);
+          })
+          .on('presence', { event: 'leave' }, ({ key }) => removeRemoteFighter(key))
+          .on('presence', { event: 'sync' }, () => {
+            const state = onlineChannel.presenceState();
+            Object.keys(state).forEach((key) => { if (key !== onlineClientId) { /* state packets provide fighter appearance/position */ } });
+          });
+        onlineChannel.subscribe(async (status) => {
+          if (status === 'SUBSCRIBED') {
+            await onlineChannel.track({ id: onlineClientId, name: userProfile.name });
+            showToast(`Connected to room ${clean}`);
+            broadcastOnlineState(true);
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            console.warn('Supabase Realtime status:', status);
+            showToast(`Room connection: ${status.toLowerCase()}`);
+          }
+        });
+        return true;
+      }
+
+      async function disconnectOnlineRoom() {
+        onlineRoomActive = false;
+        setOnlineHudBadge(false);
+        const ch = onlineChannel; onlineChannel = null; onlineRoomName = '';
+        remoteFighters.forEach((f) => { scene.remove(f.rig.group); f.labelEl?.remove(); });
+        remoteFighters.clear();
+        fighters = fighters.filter((f) => !f.isRemotePlayer);
+        if (ch && realtimeClient) { try { await realtimeClient.removeChannel(ch); } catch (e) { console.warn(e); } }
+      }
+
 
       function createFighterEntity(cfg) {
         const gear = findCatalogItem('gear', cfg.gearId);
@@ -1466,6 +1659,7 @@
 
       function rebuildPlayerAndEntities() {
         fighters.forEach((f) => { scene.remove(f.rig.group); f.labelEl?.remove(); }); fighters = [];
+        remoteFighters.clear();
         clearClanPet();
         const activeClan = getActiveClan(userProfile);
 
@@ -1509,8 +1703,8 @@
               z: b.z
             }));
           });
-        } else if (gameMode === 'duel') fighters.push(createFighterEntity({ ...AI_ROSTER[0], team: 'red', x: 0, z: -5.5 }));
-        else AI_ROSTER.forEach((bot, i) => { const a = (i / AI_ROSTER.length) * Math.PI * 2; fighters.push(createFighterEntity({ ...bot, team: gameMode === 'team' ? (i % 2 === 0 ? 'red' : 'blue') : null, x: Math.cos(a) * 8.5, z: Math.sin(a) * 8.5 })); });
+        } else if (!onlineRoomActive && gameMode === 'duel') fighters.push(createFighterEntity({ ...AI_ROSTER[0], team: 'red', x: 0, z: -5.5 }));
+        else if (!onlineRoomActive) AI_ROSTER.forEach((bot, i) => { const a = (i / AI_ROSTER.length) * Math.PI * 2; fighters.push(createFighterEntity({ ...bot, team: gameMode === 'team' ? (i % 2 === 0 ? 'red' : 'blue') : null, x: Math.cos(a) * 8.5, z: Math.sin(a) * 8.5 })); });
         updateHud();
       }
 
@@ -1660,6 +1854,9 @@
           else { tgt.stunTimer = tgt.isMiniBoss ? 0.08 : 0.16; spawnFloatingDamage(tgt.pos.clone().add(new THREE.Vector3(0, 2.5, 0)), `-${dmg}`, att.isPlayer ? '#facc15' : '#fb7185'); }
           const kb = (att.attackType === 'kick' ? 8.5 : 5.2) * (1 + (gear.stats?.knockbackBonus || 0)) * (tgt.isCrouching ? 0.65 : 1.0) * (tgt.isMiniBoss ? 0.45 : 1.0);
           tgt.vel.x += fwd.x * kb; tgt.vel.z += fwd.z * kb; tgt.hp = Math.max(0, tgt.hp - dmg);
+          if (tgt.isRemotePlayer) {
+            sendOnlineEvent('player_hit', { targetId: tgt.onlineId, attackerId: onlineClientId, attackerName: userProfile.name, dmg, kbX: fwd.x * kb, kbZ: fwd.z * kb, attackType: att.attackType });
+          }
           if (tgt.hp <= 0) handleKnockout(att, tgt);
         });
       }
@@ -1744,11 +1941,24 @@
         }
       }
 
+      let isHudMinimized = false;
+      function toggleHudMinimized(forceState = null) {
+        isHudMinimized = typeof forceState === 'boolean' ? forceState : !isHudMinimized;
+        document.body.classList.toggle('hud-minimized', isHudMinimized);
+        const icon = document.getElementById('hud-toggle-icon');
+        const label = document.getElementById('hud-toggle-label');
+        if (icon) icon.textContent = isHudMinimized ? '👁️‍🗨️' : '👁️';
+        if (label) label.textContent = isHudMinimized ? 'Show HUD [H]' : 'Hide HUD [H]';
+        if (typeof showToast === 'function') showToast(isHudMinimized ? 'HUD minimized — press [H] or tap top-right to restore' : 'HUD restored');
+      }
+      document.getElementById('btn-toggle-hud').addEventListener('click', () => toggleHudMinimized());
+
       const keys = {}, EMOTE_KEYS = ['bow', 'meditate', 'flex', 'spin', 'cheer', 'taunt'];
       let camYaw = 0, camPitch = 0.38, isDraggingCam = false, activeCamPointerId = null, lastPX = 0, lastPY = 0, dragMovedDist = 0, joyVec = { x: 0, y: 0 }, joyTouchId = null;
 
       window.addEventListener('keydown', (e) => {
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+        if (e.code === 'KeyH' && !e.repeat) { toggleHudMinimized(); return; }
         if (e.code === 'KeyM') {
           releaseCanvasPointerLock();
           document.getElementById('main-menu-modal').classList.toggle('hidden');
@@ -2583,8 +2793,35 @@
         grid.innerHTML = Object.values(MAPS_CONFIG).map((m) => { const active = userProfile.selectedMap === m.id; return `<button type="button" data-map="${m.id}" class="select-map-btn p-3 rounded-2xl border text-left transition ${active ? 'bg-amber-400/20 border-amber-400' : 'bg-black/40 border-white/10 hover:bg-white/5'} cursor-pointer"><div class="flex items-center justify-between"><span class="font-black text-xs text-white">${m.name}</span>${active ? '<span class="text-[10px] font-black text-amber-300">✓ Active</span>' : ''}</div><div class="text-[10px] text-stone-300 mt-1 leading-snug">${m.lore}</div></button>`; }).join('');
         grid.querySelectorAll('.select-map-btn').forEach((b) => b.addEventListener('click', () => { userProfile.selectedMap = b.dataset.map; persistUserProfile(); buildMapEnvironment(userProfile.selectedMap); rebuildPlayerAndEntities(); renderMapSelector(); showToast(`Map: ${MAPS_CONFIG[userProfile.selectedMap].name}`); }));
       }
-      function startPvpMatch(mode, customCode = '') { gameMode = mode; pvpTimer = mode === 'duel' ? 90 : 150; pvpTargetKos = mode === 'duel' ? 5 : mode === 'team' ? 20 : 15; roomCode = customCode || generateCode('PVP'); document.getElementById('pvp-modal').classList.add('hidden'); document.getElementById('pvp-round-hud').classList.remove('hidden'); document.getElementById('pvp-active-controls').classList.remove('hidden'); document.getElementById('btn-scoreboard').classList.remove('hidden'); document.getElementById('btn-pvp-label').textContent = `In Match (${roomCode})`; rebuildPlayerAndEntities(); if (isFirstPerson) requestCanvasPointerLock(); showCenterBanner(`⚔️ ${mode.toUpperCase()} • FIRST TO ${pvpTargetKos} KOS!`); }
-      function exitPvpToDojo() { gameMode = 'dojo'; document.getElementById('pvp-round-hud').classList.add('hidden'); document.getElementById('pvp-active-controls').classList.add('hidden'); document.getElementById('btn-scoreboard').classList.add('hidden'); document.getElementById('btn-pvp-label').textContent = 'Arena & Maps'; document.getElementById('arena-status').textContent = MAPS_CONFIG[userProfile.selectedMap].statusFree; rebuildPlayerAndEntities(); }
+      async function startPvpMatch(mode, customCode = '') {
+        const isOnline = !!String(customCode || '').trim();
+        if (isOnline && !realtimeClient) { showToast('Multiplayer library failed to load. Reload the game and try again.'); return; }
+        gameMode = mode;
+        pvpTimer = mode === 'duel' ? 90 : 150;
+        pvpTargetKos = mode === 'duel' ? 5 : mode === 'team' ? 20 : 15;
+        roomCode = isOnline ? String(customCode).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12) : generateCode('PVP');
+        onlineRoomActive = isOnline;
+        document.getElementById('pvp-modal').classList.add('hidden');
+        document.getElementById('pvp-round-hud').classList.remove('hidden');
+        document.getElementById('pvp-active-controls').classList.remove('hidden');
+        document.getElementById('btn-scoreboard').classList.remove('hidden');
+        document.getElementById('btn-pvp-label').textContent = isOnline ? `ONLINE ROOM (${roomCode})` : `In Match (${roomCode})`;
+        document.getElementById('pvp-room-tag').textContent = isOnline ? `ROOM ${roomCode}` : 'BOT MATCH';
+        rebuildPlayerAndEntities();
+        if (isOnline) await connectOnlineRoom(roomCode);
+        if (isFirstPerson) requestCanvasPointerLock();
+        showCenterBanner(isOnline ? `🌐 ONLINE ROOM ${roomCode}` : `⚔️ ${mode.toUpperCase()} • FIRST TO ${pvpTargetKos} KOS!`);
+      }
+      async function exitPvpToDojo() {
+        await disconnectOnlineRoom();
+        gameMode = 'dojo'; roomCode = ''; onlineRoomActive = false; setOnlineHudBadge(false);
+        document.getElementById('pvp-round-hud').classList.add('hidden');
+        document.getElementById('pvp-active-controls').classList.add('hidden');
+        document.getElementById('btn-scoreboard').classList.add('hidden');
+        document.getElementById('btn-pvp-label').textContent = 'Arena & Maps';
+        document.getElementById('arena-status').textContent = MAPS_CONFIG[userProfile.selectedMap].statusFree;
+        rebuildPlayerAndEntities();
+      }
       function renderScoreboard() { const sorted = [...fighters].sort((a, b) => b.kos - a.kos || a.deaths - b.deaths); document.getElementById('scoreboard-rows').innerHTML = sorted.map((f, i) => `<div class="flex items-center justify-between bg-black/45 border border-white/10 rounded-xl px-3 py-2 text-xs"><div class="font-bold text-white">#${i + 1} ${f.name}</div><div class="font-mono font-black text-amber-300">${f.kos} KOs / ${f.deaths} Deaths</div></div>`).join(''); }
 
       const bindModal = (openId, modalId, closeId, onOpen) => {
@@ -2619,8 +2856,8 @@
       document.getElementById('btn-quick-match').addEventListener('click', () => startPvpMatch('ffa'));
       document.getElementById('btn-team-clash').addEventListener('click', () => startPvpMatch('team'));
       document.getElementById('btn-duel-match').addEventListener('click', () => startPvpMatch('duel'));
-      document.getElementById('btn-create-room').addEventListener('click', () => startPvpMatch('ffa', generateCode('DOJO')));
-      document.getElementById('btn-join-room').addEventListener('click', () => { const rc = document.getElementById('join-room-input').value.trim().toUpperCase(); if (rc) startPvpMatch('ffa', rc); });
+      document.getElementById('btn-create-room').addEventListener('click', () => { const rc = generateCode('DOJO'); document.getElementById('join-room-input').value = rc; startPvpMatch('ffa', rc); showToast(`Share room code ${rc} with your friend.`); });
+      document.getElementById('btn-join-room').addEventListener('click', () => { const rc = document.getElementById('join-room-input').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ''); if (!rc) { showToast('Enter a room code first.'); return; } startPvpMatch('ffa', rc); });
       document.getElementById('btn-leave-pvp').addEventListener('click', () => { document.getElementById('pvp-modal').classList.add('hidden'); exitPvpToDojo(); if (isFirstPerson) requestCanvasPointerLock(); });
       document.getElementById('btn-scoreboard').addEventListener('click', () => { renderScoreboard(); document.getElementById('scoreboard-overlay').classList.remove('hidden'); });
       document.getElementById('btn-close-scoreboard').addEventListener('click', () => document.getElementById('scoreboard-overlay').classList.add('hidden'));
@@ -2634,6 +2871,7 @@
       function animate(now) {
         requestAnimationFrame(animate);
         const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now; elapsedTotal += dt;
+        if (onlineRoomActive) broadcastOnlineState();
         if (comboCount > 0) { comboResetTimer -= dt; if (comboResetTimer <= 0) comboCount = 0; }
         if (clanAbilityCooldown > 0) clanAbilityCooldown = Math.max(0, clanAbilityCooldown - dt);
 
@@ -2753,6 +2991,38 @@
         }
 
         fighters.forEach((f) => {
+          if (f.isRemotePlayer) {
+            if (performance.now() - (f.lastOnlineSeen || 0) > 6000) { removeRemoteFighter(f.onlineId); return; }
+            if (f.targetPos) f.pos.lerp(f.targetPos, Math.min(1, dt * 13));
+            if (typeof f.targetYaw === 'number') {
+              let delta = ((f.targetYaw - f.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+              f.yaw += delta * Math.min(1, dt * 13);
+            }
+            f.rig.group.position.copy(f.pos);
+            f.rig.group.rotation.y = f.yaw;
+            f.rig.shieldMesh.visible = f.isGuarding;
+            f.rig.bodyRoot.scale.y = f.isCrouching ? 0.68 : 1;
+            f.rig.leftArm.rotation.x = f.isGuarding ? -1.2 : 0;
+            f.rig.rightArm.rotation.x = f.isGuarding ? -1.2 : (f.attackTimer > 0 && f.attackType === 'punch' ? -1.75 : 0);
+            f.rig.rightLeg.rotation.x = f.attackTimer > 0 && f.attackType === 'kick' ? -1.65 : 0;
+            if (f.emoteTimer > 0) {
+              f.emoteTimer = Math.max(0, f.emoteTimer - dt);
+              if (f.emoteId === 'bow') f.rig.bodyRoot.rotation.x = 0.55;
+              else if (f.emoteId === 'spin') f.rig.bodyRoot.rotation.y += dt * 14;
+              else if (f.emoteId === 'cheer') { f.rig.leftArm.rotation.z = -2.5; f.rig.rightArm.rotation.z = 2.5; }
+            } else {
+              f.emoteId = null; f.rig.bodyRoot.rotation.x = 0; f.rig.bodyRoot.rotation.y = 0;
+              f.rig.leftArm.rotation.z = 0; f.rig.rightArm.rotation.z = 0;
+            }
+            if (f.labelEl && f.hpFillEl) {
+              f.hpFillEl.style.width = `${Math.max(0, Math.min(100, (f.hp / f.maxHp) * 100))}%`;
+              tmpVec.copy(f.pos).add(new THREE.Vector3(0, 2.75, 0)).project(camera);
+              f.labelEl.style.display = tmpVec.z > 1 ? 'none' : 'block';
+              f.labelEl.style.left = `${(tmpVec.x * 0.5 + 0.5) * window.innerWidth}px`;
+              f.labelEl.style.top = `${(-tmpVec.y * 0.5 + 0.5) * window.innerHeight}px`;
+            }
+            return;
+          }
           // 1.0 Second Respawn Handling
           if (f.respawnTimer > 0) {
             f.respawnTimer = Math.max(0, f.respawnTimer - dt);
