@@ -43,6 +43,8 @@
     }
     #arena-status { max-width: 580px; }
     #left-quick-dock {
+      left: auto !important;
+      right: 0.625rem !important;
       top: clamp(185px, 23vh, 245px) !important;
       max-height: calc(100dvh - clamp(205px, 25vh, 265px) - 16px);
       overflow-y: auto;
@@ -67,26 +69,26 @@
       }
       #arena-status { font-size: 9px !important; line-height: 1.2; }
       #left-quick-dock {
-        top: auto !important;
-        bottom: max(0.5rem, env(safe-area-inset-bottom)) !important;
-        left: 0.5rem !important;
-        right: 0.5rem !important;
-        width: auto;
-        max-width: none !important;
-        max-height: 54px !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        flex-direction: row !important;
-        align-items: center;
+        top: 22vh !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: 0.4rem !important;
+        width: min(154px, 38vw) !important;
+        max-width: min(154px, 38vw) !important;
+        max-height: 58vh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
         gap: 0.35rem !important;
-        padding: 0.35rem !important;
+        padding: 0.4rem !important;
         scrollbar-width: thin;
       }
       #left-quick-dock > button {
         flex: 0 0 auto;
-        width: auto !important;
-        min-width: max-content;
-        padding: 0.45rem 0.6rem !important;
+        width: 100% !important;
+        min-width: 0;
+        padding: 0.45rem 0.4rem !important;
         font-size: 10px !important;
       }
       #killfeed-container { top: auto !important; bottom: 4.4rem !important; right: 0.5rem !important; max-width: 48vw; }
@@ -100,7 +102,7 @@
       #left-quick-dock > button { padding: 0.4rem 0.5rem !important; }
     }
     @media (max-height: 520px) and (min-width: 701px) {
-      #left-quick-dock { top: 145px !important; max-height: calc(100dvh - 155px); }
+      #left-quick-dock { top: 145px !important; right: 0.625rem !important; max-height: calc(100dvh - 155px); }
       #hud-player-card { padding: 0.35rem 0.55rem !important; gap: 0.25rem !important; }
       #hud-arena-card { padding: 0.35rem 0.6rem !important; }
     }
@@ -169,7 +171,7 @@
   </header>
 
   <!-- COMPACT MAIN DOCK: Menu Button + Camera Toggle + Quick Bosses + Clans + Clan Ability + Emotes -->
-  <aside id="left-quick-dock" class="fixed left-2.5 top-36 sm:top-32 z-20 glass-panel rounded-2xl p-2 flex flex-col gap-1.5 shadow-xl max-w-[154px]">
+  <aside id="left-quick-dock" class="fixed right-2.5 top-36 sm:top-32 z-20 glass-panel rounded-2xl p-2 flex flex-col gap-1.5 shadow-xl max-w-[154px]">
     <button type="button" id="btn-open-main-menu" class="touch-btn relative w-full px-3 py-2 rounded-xl bg-amber-400/25 hover:bg-amber-400/35 border border-amber-400/50 text-amber-200 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer shadow-md">
       <span>☰</span>
       <span>Menu</span>
