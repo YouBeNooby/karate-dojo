@@ -21,6 +21,90 @@
     body.hud-minimized #killfeed-container,
     body.hud-minimized footer { display: none !important; }
 
+
+
+    /* Responsive HUD layout: keep panels in separate lanes instead of stacking over one another. */
+    header.fixed.top-2\.5 {
+      right: 4.5rem !important;
+      display: grid !important;
+      grid-template-columns: minmax(250px, 330px) minmax(250px, 1fr) !important;
+      align-items: start !important;
+      justify-content: stretch !important;
+      gap: 0.75rem !important;
+    }
+    #hud-player-card { width: 100%; min-width: 0 !important; max-width: 330px; }
+    #hud-arena-card {
+      width: fit-content;
+      max-width: min(100%, 620px);
+      min-width: 0;
+      justify-self: center;
+      margin: 0 !important;
+      overflow-wrap: anywhere;
+    }
+    #arena-status { max-width: 580px; }
+    #left-quick-dock {
+      top: clamp(185px, 23vh, 245px) !important;
+      max-height: calc(100dvh - clamp(205px, 25vh, 265px) - 16px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    #killfeed-container { top: 5rem !important; max-width: min(34vw, 320px); }
+    #btn-toggle-hud { z-index: 35; }
+
+    @media (max-width: 700px) {
+      header.fixed.top-2\.5 {
+        left: 0.5rem !important;
+        right: 3.5rem !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 0.4rem !important;
+      }
+      #hud-player-card { max-width: min(100%, 420px); padding: 0.45rem 0.6rem !important; gap: 0.35rem !important; }
+      #hud-arena-card {
+        justify-self: start;
+        max-width: 100%;
+        padding: 0.35rem 0.55rem !important;
+        text-align: left;
+      }
+      #arena-status { font-size: 9px !important; line-height: 1.2; }
+      #left-quick-dock {
+        top: auto !important;
+        bottom: max(0.5rem, env(safe-area-inset-bottom)) !important;
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        width: auto;
+        max-width: none !important;
+        max-height: 54px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 0.35rem !important;
+        padding: 0.35rem !important;
+        scrollbar-width: thin;
+      }
+      #left-quick-dock > button {
+        flex: 0 0 auto;
+        width: auto !important;
+        min-width: max-content;
+        padding: 0.45rem 0.6rem !important;
+        font-size: 10px !important;
+      }
+      #killfeed-container { top: auto !important; bottom: 4.4rem !important; right: 0.5rem !important; max-width: 48vw; }
+      #toast-banner { bottom: 4.5rem !important; max-width: calc(100vw - 1rem); }
+      #btn-toggle-hud { top: max(0.5rem, env(safe-area-inset-top)) !important; right: 0.5rem !important; padding: 0.35rem 0.5rem !important; }
+    }
+    @media (max-width: 380px) {
+      #hud-account-name { max-width: 105px; display: inline-block; }
+      #hud-player-card { font-size: 9px; }
+      #hud-player-card .text\[10px\] { font-size: 9px !important; }
+      #left-quick-dock > button { padding: 0.4rem 0.5rem !important; }
+    }
+    @media (max-height: 520px) and (min-width: 701px) {
+      #left-quick-dock { top: 145px !important; max-height: calc(100dvh - 155px); }
+      #hud-player-card { padding: 0.35rem 0.55rem !important; gap: 0.25rem !important; }
+      #hud-arena-card { padding: 0.35rem 0.6rem !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -709,9 +793,14 @@
         sky_shrine: [{ x: -11.5, z: -8, w: 3.2, h: 1.6, d: 3.2 }, { x: 11.5, z: -8, w: 3.2, h: 1.6, d: 3.2 }, { x: -11.5, z: 8, w: 3.2, h: 1.6, d: 3.2 }, { x: 11.5, z: 8, w: 3.2, h: 1.6, d: 3.2 }, { x: -8.5, z: 0, w: 2.4, h: 1.9, d: 2.4 }, { x: 8.5, z: 0, w: 2.4, h: 1.9, d: 2.4 }]
       };
       const BOOST_PAD_SPECS = [
-        { id: 'pad_jump_w', type: 'jump', label: '🪽 JUMP PAD', color: 0x34d399, hex: '#34d399', x: -6.8, z: 0 }, { id: 'pad_jump_e', type: 'jump', label: '🪽 JUMP PAD', color: 0x34d399, hex: '#34d399', x: 6.8, z: 0 },
-        { id: 'pad_jump_s', type: 'jump', label: '🪽 SKY JUMP', color: 0x2dd4bf, hex: '#2dd4bf', x: 0, z: 9.5 }, { id: 'pad_speed_nw', type: 'speed', label: '⚡ SPEED BOOST', color: 0x22d3ee, hex: '#22d3ee', x: -12.5, z: 0 },
-        { id: 'pad_power_ne', type: 'power', label: '🔥 POWER BOOST', color: 0xf97316, hex: '#fb923c', x: 12.5, z: 0 }, { id: 'pad_chi_n', type: 'chi', label: '💠 CHI + HP', color: 0x38bdf8, hex: '#38bdf8', x: 0, z: -9.8 }
+        // Jump launchers sit outside the 7-unit tatami ring, leaving the ring clear.
+        { id: 'pad_jump_w', type: 'jump', label: '🪽 JUMP PAD', color: 0x34d399, hex: '#34d399', x: -9.4, z: 0 },
+        { id: 'pad_jump_e', type: 'jump', label: '🪽 JUMP PAD', color: 0x34d399, hex: '#34d399', x: 9.4, z: 0 },
+        { id: 'pad_jump_n', type: 'jump', label: '🪽 SKY JUMP', color: 0x2dd4bf, hex: '#2dd4bf', x: 0, z: -9.4 },
+        { id: 'pad_jump_s', type: 'jump', label: '🪽 SKY JUMP', color: 0x2dd4bf, hex: '#2dd4bf', x: 0, z: 9.4 },
+        { id: 'pad_speed_nw', type: 'speed', label: '⚡ SPEED BOOST', color: 0x22d3ee, hex: '#22d3ee', x: -12.5, z: 0 },
+        { id: 'pad_power_ne', type: 'power', label: '🔥 POWER BOOST', color: 0xf97316, hex: '#fb923c', x: 12.5, z: 0 },
+        { id: 'pad_chi_n', type: 'chi', label: '💠 CHI + HP', color: 0x38bdf8, hex: '#38bdf8', x: 0, z: -13.8 }
       ];
       const CHILL_ZONE = { x: 0, z: -15.5, radius: 4.3 };
       const EMOTES_CATALOG = { bow: { id: 'bow', label: '🙇 OSU! RESPECT!', color: '#facc15', duration: 1.8 }, meditate: { id: 'meditate', label: '🧘 ZEN MEDITATION...', color: '#2dd4bf', duration: 4.5 }, flex: { id: 'flex', label: '🔥 MAXIMUM CHI!!', color: '#fb923c', duration: 2.2 }, spin: { id: 'spin', label: '🌪️ TORNADO SPIN!', color: '#38bdf8', duration: 2.0 }, cheer: { id: 'cheer', label: '🙌 DOJO VICTORY!', color: '#34d399', duration: 2.2 }, taunt: { id: 'taunt', label: '👉 BRING IT ON!', color: '#fb7185', duration: 2.0 } };
@@ -1128,17 +1217,64 @@
         });
       }
 
-      function buildBoostPads() {
+      function buildBoostPads(mapId) {
         activeBoostPads = [];
-        BOOST_PAD_SPECS.forEach((spec) => {
-          const sp = getSafeSpawnPoint(spec.x, spec.z), pg = new THREE.Group(); pg.position.set(sp.x, 0.05, sp.z);
+        const mapPads = [...BOOST_PAD_SPECS];
+        const platforms = MAP_LAYOUTS[mapId] || MAP_LAYOUTS.citadel;
+        // Add a launcher just outside the inward-facing edge of every raised platform.
+        platforms.forEach((platform, index) => {
+          const length = Math.hypot(platform.x, platform.z) || 1;
+          const nx = platform.x / length, nz = platform.z / length;
+          const projectedHalf = Math.abs(nx) * platform.w * 0.5 + Math.abs(nz) * platform.d * 0.5;
+          const offset = projectedHalf + 2.15;
+          const x = platform.x - nx * offset;
+          const z = platform.z - nz * offset;
+          mapPads.push({ id: `pad_jump_platform_${index}`, type: 'jump', label: '🪽 PLATFORM LAUNCH', color: 0x34d399, hex: '#34d399', x, z });
+        });
+
+        // Keep a clear gap between every pad. A pad has a 1.32-unit base radius,
+        // so 3.15 units between centers prevents the bases and glowing rings stacking.
+        const placed = [];
+        const minPadRadius = RING_RADIUS + 1.32 + 0.55;
+        const minPadSpacing = 3.15;
+        const insidePlatform = (x, z) => platforms.some((p) =>
+          Math.abs(x - p.x) < p.w * 0.5 + 1.45 && Math.abs(z - p.z) < p.d * 0.5 + 1.45
+        );
+        const isClear = (x, z) => {
+          if (Math.hypot(x, z) < minPadRadius) return false;
+          if (Math.abs(x) > ARENA_HALF_SIZE - 2.0 || Math.abs(z) > ARENA_HALF_SIZE - 2.0) return false;
+          if (insidePlatform(x, z)) return false;
+          return placed.every((q) => Math.hypot(x - q.x, z - q.z) >= minPadSpacing);
+        };
+        const findPadSpot = (spec) => {
+          const baseAngle = Math.atan2(spec.z, spec.x);
+          const baseRadius = Math.max(minPadRadius, Math.hypot(spec.x, spec.z));
+          // Try the intended spot first, then nearby rings and angles. This preserves
+          // the platform-facing layout while guaranteeing no two pads occupy one spot.
+          const candidates = [{ x: spec.x, z: spec.z }];
+          for (let ring = 0; ring <= 5; ring++) {
+            const radius = Math.max(minPadRadius, baseRadius + ring * 0.85);
+            for (let step = 0; step < 32; step++) {
+              const angle = baseAngle + step * (Math.PI * 2 / 32);
+              candidates.push({ x: Math.cos(angle) * radius, z: Math.sin(angle) * radius });
+            }
+          }
+          candidates.sort((a, b) => Math.hypot(a.x - spec.x, a.z - spec.z) - Math.hypot(b.x - spec.x, b.z - spec.z));
+          return candidates.find((q) => isClear(q.x, q.z)) || null;
+        };
+
+        mapPads.forEach((spec) => {
+          const spot = findPadSpot(spec);
+          if (!spot) return; // Never render a pad on top of another pad or inside the ring.
+          placed.push(spot);
+          const pg = new THREE.Group(); pg.position.set(spot.x, 0.05, spot.z);
           pg.add(new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.32, 0.14, 24), new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.4, metalness: 0.6 })));
           const ringMat = new THREE.MeshBasicMaterial({ color: spec.color, side: THREE.DoubleSide }), ringMesh = new THREE.Mesh(new THREE.RingGeometry(0.72, 1.1, 24), ringMat);
           ringMesh.rotation.x = -Math.PI / 2; ringMesh.position.y = 0.09; pg.add(ringMesh);
           const visMat = new THREE.MeshStandardMaterial({ color: spec.color, emissive: spec.color, emissiveIntensity: 0.75 });
           const topVisual = spec.type === 'jump' ? new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.09, 10, 24), visMat) : new THREE.Mesh(new THREE.OctahedronGeometry(0.36, 0), visMat);
           if (spec.type === 'jump') { topVisual.rotation.x = Math.PI / 2; topVisual.position.y = 0.42; } else topVisual.position.y = 0.72;
-          pg.add(topVisual); mapGroup.add(pg); activeBoostPads.push({ ...spec, pos: new THREE.Vector3(sp.x, 0, sp.z), cooldown: 0, ringMat, topVisual });
+          pg.add(topVisual); mapGroup.add(pg); activeBoostPads.push({ ...spec, pos: new THREE.Vector3(spot.x, 0, spot.z), cooldown: 0, ringMat, topVisual });
         });
       }
 
@@ -1174,7 +1310,7 @@
         });
 
         buildChillPavilion();
-        buildBoostPads();
+        buildBoostPads(mapId);
         buildTrainingBoards();
         buildOuterBossAreasAndBridges(cfg);
 
@@ -2053,16 +2189,20 @@
 
       function finishCameraPointerDrag(e) {
         if (!isDraggingCam || (activeCamPointerId !== null && e.pointerId !== activeCamPointerId)) return;
-        const wasQuickClick = dragMovedDist < 6;
         isDraggingCam = false;
         activeCamPointerId = null;
-        if (!isFirstPerson && wasQuickClick && e.pointerType === 'mouse' && e.button === 0 && !isMobileDevice) {
-          const p = fighters.find((f) => f.isPlayer);
-          if (p) triggerAttack(p, 'punch');
-        }
       }
       window.addEventListener('pointerup', finishCameraPointerDrag);
       window.addEventListener('pointercancel', finishCameraPointerDrag);
+
+      // Third-person left-click attacks are handled by the click event, separately
+      // from camera dragging. This avoids relying on pointerup button state, which
+      // can vary when pointer capture is active.
+      canvas.addEventListener('click', (e) => {
+        if (isFirstPerson || e.button !== 0) return;
+        const p = fighters.find((f) => f.isPlayer);
+        if (p) triggerAttack(p, 'punch');
+      });
       canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
       const mainMenuModal = document.getElementById('main-menu-modal');
@@ -3060,7 +3200,22 @@
           f.chi = Math.min(100, f.chi + dt * (inChill || f.emoteId === 'meditate' ? 30 : (14 + clanChiBonus)));
           if (inChill && f.hp < f.maxHp) f.hp = Math.min(f.maxHp, f.hp + dt * 16);
 
-          activeBoostPads.forEach((pad) => { if (pad.cooldown <= 0 && Math.hypot(f.pos.x - pad.pos.x, f.pos.z - pad.pos.z) < 1.25) { pad.cooldown = 3.5; if (pad.type === 'jump') { f.vel.y = 14.5; if (f.isPlayer) playSfx('jump_pad'); } else if (pad.type === 'speed') { f.speedBoostTimer = 7; if (f.isPlayer) playSfx('boost'); } else if (pad.type === 'power') { f.powerBoostTimer = 7; if (f.isPlayer) playSfx('boost'); } else { f.chi = 100; f.hp = Math.min(f.maxHp, f.hp + 35); if (f.isPlayer) playSfx('boost'); } spawnFloatingDamage(f.pos.clone().add(new THREE.Vector3(0, 2.5, 0)), pad.label, pad.hex); } });
+          activeBoostPads.forEach((pad) => {
+            // Pads only activate on physical contact while standing on their floor.
+            // Being directly above a pad during a normal jump must not trigger it.
+            const padFloorY = getSupportFloorY(pad.pos.x, pad.pos.z, f.pos.y);
+            const feetOnPadLevel = Math.abs(f.pos.y - padFloorY) <= 0.16;
+            const landedOrStanding = Math.abs(f.vel.y) <= 0.35;
+            const overPad = Math.hypot(f.pos.x - pad.pos.x, f.pos.z - pad.pos.z) < 1.05;
+            if (!f.isRingMaster && pad.cooldown <= 0 && overPad && feetOnPadLevel && landedOrStanding) {
+              pad.cooldown = 3.5;
+              if (pad.type === 'jump') { f.vel.y = 17.5; if (f.isPlayer) playSfx('jump_pad'); }
+              else if (pad.type === 'speed') { f.speedBoostTimer = 7; if (f.isPlayer) playSfx('boost'); }
+              else if (pad.type === 'power') { f.powerBoostTimer = 7; if (f.isPlayer) playSfx('boost'); }
+              else { f.chi = 100; f.hp = Math.min(f.maxHp, f.hp + 35); if (f.isPlayer) playSfx('boost'); }
+              spawnFloatingDamage(f.pos.clone().add(new THREE.Vector3(0, 2.5, 0)), pad.label, pad.hex);
+            }
+          });
 
           const gear = findCatalogItem('gear', f.gearId);
           const clanSpeedMult = f.clanObj?.boosts?.speedMult || 1.0;
